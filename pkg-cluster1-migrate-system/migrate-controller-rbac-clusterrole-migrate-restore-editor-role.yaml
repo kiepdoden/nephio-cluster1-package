@@ -1,0 +1,26 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: migrate
+  name: migrate-restore-editor-role
+rules:
+- apiGroups:
+  - migrate.ahihi.ahuhu
+  resources:
+  - restores
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - migrate.ahihi.ahuhu
+  resources:
+  - restores/status
+  verbs:
+  - get

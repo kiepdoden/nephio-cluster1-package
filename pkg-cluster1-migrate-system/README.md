@@ -19,7 +19,7 @@ UPF live-migration work (see `checkpoint-restore-instances.yaml` below).
 | crd-restores.yaml | CRD `restores.migrate.ahihi.ahuhu` (kind `Restore`) |
 | migrate-controller-deployment.yaml | Deployment `migrate-controller-manager` (1 replica) |
 | migrate-controller-service.yaml | Service `migrate-controller-manager-metrics-service` (metrics, :8443) |
-| migrate-controller-rbac.yaml | ServiceAccounts + 9 ClusterRoles (admin/editor/viewer per CRD, manager, metrics) + 2 ClusterRoleBindings |
+| migrate-controller-rbac-*.yaml | 13 separate files (1 resource each, split 2026-07-08 to avoid multi-document YAML — see note below): 2 ServiceAccounts, 9 ClusterRoles (admin/editor/viewer per CRD, manager, metrics), 2 ClusterRoleBindings |
 | checkpoint-restore-instances.yaml | **Live data, not template** — the one `Checkpoint` CR that existed at export time (`checkpoint-upf-test-pod`, targets pod `upf-test-pod` in `default`, references Secret `secret-basic-auth` by name only — secret contents NOT exported). No `Restore` CRs existed. |
 
 ## Notes
@@ -41,3 +41,14 @@ kpt fn render pkg-cluster1-migrate-system/
 kpt live apply pkg-cluster1-migrate-system/
 kubectl get checkpoints,restores -A
 ```
+
+
+## 2026-07-08: split multi-document YAML files
+
+Files that originally bundled multiple Kubernetes objects in one file
+(joined with `---`) were split into one file per object, and all files in
+this package set were normalized from CRLF to LF line endings. This was
+done after the Nephio UI's "clone external blueprint" wizard failed with
+`expected a single document in the stream, but found more` when parsing a
+multi-document RBAC file — some Nephio/Porch code paths expect one resource
+per file.

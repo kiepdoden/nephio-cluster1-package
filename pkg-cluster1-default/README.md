@@ -20,7 +20,7 @@ deployed, checkpointed, and torn down previously (consistent with the one
 | Kptfile | kpt package definition and function pipeline |
 | setters.yaml | Configurable parameters (currently just `namespace`) |
 | package-context.yaml | kpt package context |
-| upf-configmaps.yaml | 3 ConfigMaps (see below) |
+| upf-configmaps-*.yaml | 3 separate files (1 ConfigMap each, split 2026-07-08 to avoid multi-document YAML — see below) |
 
 ### `config-upf-configmap`
 UPF runtime config (PFCP + GTP-U): PFCP node address `192.168.51.115` (N4
@@ -62,3 +62,14 @@ kpt fn render pkg-cluster1-default/
 kpt live apply pkg-cluster1-default/
 kubectl get cm -n default
 ```
+
+
+## 2026-07-08: split multi-document YAML files
+
+Files that originally bundled multiple Kubernetes objects in one file
+(joined with `---`) were split into one file per object, and all files in
+this package set were normalized from CRLF to LF line endings. This was
+done after the Nephio UI's "clone external blueprint" wizard failed with
+`expected a single document in the stream, but found more` when parsing a
+multi-document RBAC file — some Nephio/Porch code paths expect one resource
+per file.

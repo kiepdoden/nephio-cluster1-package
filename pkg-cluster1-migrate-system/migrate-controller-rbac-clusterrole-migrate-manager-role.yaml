@@ -1,0 +1,48 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: migrate-manager-role
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - nodes
+  - pods
+  verbs:
+  - '*'
+- apiGroups:
+  - ''
+  resources:
+  - nodes/checkpoint
+  - nodes/proxy
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - watch
+- apiGroups:
+  - migrate.ahihi.ahuhu
+  resources:
+  - checkpoints
+  - restores
+  verbs:
+  - '*'
+- apiGroups:
+  - migrate.ahihi.ahuhu
+  resources:
+  - checkpoints/finalizers
+  - restores/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - migrate.ahihi.ahuhu
+  resources:
+  - checkpoints/status
+  - restores/status
+  verbs:
+  - get
+  - patch
+  - update

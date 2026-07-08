@@ -1,0 +1,46 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: agent-manager-role
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - nodes
+  - pods
+  - secrets
+  verbs:
+  - '*'
+- apiGroups:
+  - '*.ahihi.ahuhu'
+  resources:
+  - '*'
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - '*.ahihi.ahuhu'
+  resources:
+  - '*/finalizers'
+  verbs:
+  - update
+- apiGroups:
+  - '*.ahihi.ahuhu'
+  resources:
+  - '*/status'
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - '*'

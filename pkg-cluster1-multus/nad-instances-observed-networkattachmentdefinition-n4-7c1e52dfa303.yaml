@@ -1,0 +1,13 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  labels:
+    upf.ahihi.ahuhu/generated-by: upf-migrate
+    upf.ahihi.ahuhu/nad-iface: n4
+  name: n4-7c1e52dfa303
+  namespace: default
+spec:
+  config: "{\n  \"cniVersion\": \"0.3.1\",\n  \"hwaddr\": \"7c:1e:52:df:a3:03\",\n  \"ipam\": {\n    \"\
+    addresses\": [\n      {\n        \"address\": \"10.60.51.4/24\"\n      }\n    ],\n    \"routes\":\
+    \ [\n      {\n        \"dst\": \"192.168.50.0/24\",\n        \"gw\": \"10.60.51.1\"\n      }\n   \
+    \ ],\n    \"type\": \"static\"\n  },\n  \"type\": \"host-device\"\n}"
