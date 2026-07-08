@@ -1,0 +1,10 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: n6-conf
+  namespace: default
+spec:
+  config: "{\n  \"cniVersion\": \"0.3.0\",\n  \"type\": \"ipvlan\",\n  \"master\": \"ens8\",\n  \"mode\"\
+    : \"l2\",\n  \"ipam\": {\n    \"type\": \"host-local\",\n    \"subnet\": \"192.168.61.0/24\",\n  \
+    \  \"routes\": [\n      {\n        \"dst\": \"192.168.60.0/24\",\n        \"gw\": \"192.168.61.1\"\
+    \n      }\n    ]\n  }\n}"

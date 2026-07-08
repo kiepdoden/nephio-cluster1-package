@@ -1,0 +1,9 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: n3-conf
+  namespace: default
+spec:
+  config: "{\n  \"cniVersion\": \"0.3.0\",\n  \"type\": \"ipvlan\",\n  \"master\": \"ens6\",\n  \"mode\"\
+    : \"l2\",\n  \"ipam\": {\n    \"type\": \"host-local\",\n    \"subnet\": \"192.168.41.0/24\"\n  }\n\
+    }"

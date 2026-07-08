@@ -1,0 +1,90 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.17.0
+  name: checkpoints.migrate.ahihi.ahuhu
+spec:
+  conversion:
+    strategy: None
+  group: migrate.ahihi.ahuhu
+  names:
+    kind: Checkpoint
+    listKind: CheckpointList
+    plural: checkpoints
+    singular: checkpoint
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - description: Last Checkpointed Time
+      jsonPath: .status.lastUpdated
+      name: Last Checkpointed Time
+      type: string
+    - description: Information Repository
+      jsonPath: .spec.imageRepository.secret.name
+      name: Information Repository
+      type: string
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: Checkpoint is the Schema for the checkpoints API.
+        properties:
+          apiVersion:
+            description: 'APIVersion defines the versioned schema of this representation of an object.
+
+              Servers should convert recognized schemas to the latest internal value, and
+
+              may reject unrecognized values.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+            type: string
+          kind:
+            description: 'Kind is a string value representing the REST resource this object represents.
+
+              Servers may infer this from the endpoint the client submits requests to.
+
+              Cannot be updated.
+
+              In CamelCase.
+
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CheckpointSpec defines the desired state of Checkpoint.
+            properties:
+              imageRepository:
+                properties:
+                  secret:
+                    properties:
+                      name:
+                        type: string
+                    type: object
+                type: object
+              target:
+                description: 'INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
+
+                  Important: Run "make" to regenerate code after modifying this file'
+                items:
+                  properties:
+                    pod:
+                      properties:
+                        name:
+                          type: string
+                      type: object
+                  type: object
+                type: array
+            type: object
+          status:
+            description: CheckpointStatus defines the observed state of Checkpoint.
+            properties:
+              lastUpdated:
+                description: LastUpdated stores the last reconciliation timestamp
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

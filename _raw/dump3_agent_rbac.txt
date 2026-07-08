@@ -1,0 +1,140 @@
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"agent-manager-role"},"rules":[{"apiGroups":[""],"resources":["configmaps","nodes","pods","secrets"],"verbs":["*"]},{"apiGroups":["*.ahihi.ahuhu"],"resources":["*"],"verbs":["create","delete","get","list","patch","update","watch"]},{"apiGroups":["*.ahihi.ahuhu"],"resources":["*/finalizers"],"verbs":["update"]},{"apiGroups":["*.ahihi.ahuhu"],"resources":["*/status"],"verbs":["get","patch","update"]},{"apiGroups":["batch"],"resources":["jobs"],"verbs":["*"]}]}
+    creationTimestamp: "2026-04-28T03:36:59Z"
+    name: agent-manager-role
+    resourceVersion: "2154"
+    uid: eef54b6f-1846-4d8f-813b-aa4f2a6168fa
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - configmaps
+    - nodes
+    - pods
+    - secrets
+    verbs:
+    - '*'
+  - apiGroups:
+    - '*.ahihi.ahuhu'
+    resources:
+    - '*'
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - '*.ahihi.ahuhu'
+    resources:
+    - '*/finalizers'
+    verbs:
+    - update
+  - apiGroups:
+    - '*.ahihi.ahuhu'
+    resources:
+    - '*/status'
+    verbs:
+    - get
+    - patch
+    - update
+  - apiGroups:
+    - batch
+    resources:
+    - jobs
+    verbs:
+    - '*'
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"agent-metrics-auth-role"},"rules":[{"apiGroups":["authentication.k8s.io"],"resources":["tokenreviews"],"verbs":["create"]},{"apiGroups":["authorization.k8s.io"],"resources":["subjectaccessreviews"],"verbs":["create"]}]}
+    creationTimestamp: "2026-04-28T03:37:00Z"
+    name: agent-metrics-auth-role
+    resourceVersion: "2156"
+    uid: 76f7a889-a3b9-4ff4-bd57-5041fbddd2e9
+  rules:
+  - apiGroups:
+    - authentication.k8s.io
+    resources:
+    - tokenreviews
+    verbs:
+    - create
+  - apiGroups:
+    - authorization.k8s.io
+    resources:
+    - subjectaccessreviews
+    verbs:
+    - create
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"agent-metrics-reader"},"rules":[{"nonResourceURLs":["/metrics"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:37:00Z"
+    name: agent-metrics-reader
+    resourceVersion: "2157"
+    uid: 082b2ea8-4f97-4ab3-a65a-a012802ddc4e
+  rules:
+  - nonResourceURLs:
+    - /metrics
+    verbs:
+    - get
+kind: List
+metadata:
+  resourceVersion: ""
+=====SPLIT=====
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"agent"},"name":"agent-manager-rolebinding"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"ClusterRole","name":"agent-manager-role"},"subjects":[{"kind":"ServiceAccount","name":"agent-controller-manager","namespace":"agent-system"}]}
+    creationTimestamp: "2026-04-28T03:37:01Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: agent
+    name: agent-manager-rolebinding
+    resourceVersion: "2163"
+    uid: 14324b6f-05c3-4d17-a138-6285e14a968c
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: agent-manager-role
+  subjects:
+  - kind: ServiceAccount
+    name: agent-controller-manager
+    namespace: agent-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"annotations":{},"name":"agent-metrics-auth-rolebinding"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"ClusterRole","name":"agent-metrics-auth-role"},"subjects":[{"kind":"ServiceAccount","name":"agent-controller-manager","namespace":"agent-system"}]}
+    creationTimestamp: "2026-04-28T03:37:02Z"
+    name: agent-metrics-auth-rolebinding
+    resourceVersion: "2164"
+    uid: 2b50c5cc-fe61-4913-a4ef-26dbfc2dd6bb
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: agent-metrics-auth-role
+  subjects:
+  - kind: ServiceAccount
+    name: agent-controller-manager
+    namespace: agent-system
+kind: List
+metadata:
+  resourceVersion: ""

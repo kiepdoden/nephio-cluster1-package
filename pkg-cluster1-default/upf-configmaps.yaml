@@ -1,0 +1,76 @@
+apiVersion: v1
+data:
+  config.yaml: "pfcp:\n  addr: \"192.168.51.115\"\n  nodeID: \"192.168.51.115\"\n  retransTimeout: 1s\n\
+    \  maxRetrans: 3\ngtpu:\n  forwarder: \"wmnsk/go-gtp\"\n  tunInterfaceName: upf\n  ifList:\n    -\
+    \ addr: \"192.168.41.76\"\n      type: N3\ndnnList:\n  - dnn: \"internet\"\n    cidr: \"10.50.0.0/16\"\
+    \nlogger:\n  level: \"TRACE\"\n"
+kind: ConfigMap
+metadata:
+  name: config-upf-configmap
+  namespace: default
+---
+apiVersion: v1
+data:
+  config.yaml: "controllerK8s:\n  ip: 192.168.10.10\n  port: 7000\n"
+kind: ConfigMap
+metadata:
+  name: session-manager-configmap
+  namespace: default
+---
+apiVersion: v1
+data:
+  pod.yaml: "apiVersion: v1\nkind: Pod\nmetadata:\n  annotations:\n    base-image: docker.io/kiemtcb/upf-test:nextmn-test-not-debug\n\
+    \    checkpoint-file: checkpoint-upf-test-pod_default-upf-test-container-2026-05-30T07:04:17Z.tar\n\
+    \    checkpoint-image: docker.io/kiepdoden123/checkpoint-test:upf-test-pod\n    k8s.v1.cni.cncf.io/network-status:\
+    \ |-\n      [{\n          \"name\": \"cilium\",\n          \"interface\": \"eth0\",\n          \"\
+    ips\": [\n              \"10.244.2.207\"\n          ],\n          \"mac\": \"3e:e0:7d:a7:10:d1\",\n\
+    \          \"default\": true,\n          \"dns\": {},\n          \"gateway\": [\n              \"\
+    10.244.2.149\"\n          ]\n      },{\n          \"name\": \"default/n3-conf\",\n          \"interface\"\
+    : \"n3\",\n          \"ips\": [\n              \"192.168.40.11\"\n          ],\n          \"mac\"\
+    : \"02:51:ed:30:c9:f3\",\n          \"dns\": {}\n      },{\n          \"name\": \"default/n4-conf\"\
+    ,\n          \"interface\": \"n4\",\n          \"ips\": [\n              \"192.168.50.11\"\n     \
+    \     ],\n          \"mac\": \"02:93:1f:cb:be:fd\",\n          \"dns\": {}\n      },{\n          \"\
+    name\": \"default/n6-conf\",\n          \"interface\": \"n6\",\n          \"ips\": [\n           \
+    \   \"192.168.60.11\"\n          ],\n          \"mac\": \"02:59:67:9d:20:83\",\n          \"dns\"\
+    : {}\n      }]\n    k8s.v1.cni.cncf.io/networks: '[{\"name\":\"n3-conf\",\"interface\":\"n3\",\"ips\"\
+    :[\"192.168.41.57\"]},{\"name\":\"n4-conf\",\"interface\":\"n4\",\"ips\":[\"192.168.51.181\"]},{\"\
+    name\":\"n6-conf\",\"interface\":\"n6\",\"ips\":[\"192.168.61.112\"]}]'\n    migrate-config-yaml:\
+    \ checkpoint-upf-test-pod-upf-test-pod\n    migrate-status: checkpointed\n    propagationpolicy.karmada.io/name:\
+    \ upf-test-pod\n    propagationpolicy.karmada.io/namespace: default\n    repository-information: secret-basic-auth\n\
+    \    resourcebinding.karmada.io/name: upf-test-pod-pod\n    resourcebinding.karmada.io/namespace:\
+    \ default\n    resourcetemplate.karmada.io/generation: \"1\"\n    resourcetemplate.karmada.io/managed-annotations:\
+    \ k8s.v1.cni.cncf.io/network-status,k8s.v1.cni.cncf.io/networks,propagationpolicy.karmada.io/name,propagationpolicy.karmada.io/namespace,resourcebinding.karmada.io/name,resourcebinding.karmada.io/namespace,resourcetemplate.karmada.io/generation,resourcetemplate.karmada.io/managed-annotations,resourcetemplate.karmada.io/managed-labels,resourcetemplate.karmada.io/uid,work.karmada.io/conflict-resolution,work.karmada.io/name,work.karmada.io/namespace\n\
+    \    resourcetemplate.karmada.io/managed-labels: karmada.io/managed,propagationpolicy.karmada.io/permanent-id,resourcebinding.karmada.io/permanent-id,work.karmada.io/permanent-id\n\
+    \    resourcetemplate.karmada.io/uid: 4d6cdf2d-2680-492d-812f-aa4c0bc34128\n    work.karmada.io/conflict-resolution:\
+    \ abort\n    work.karmada.io/name: upf-test-pod-7d9f5966c7\n    work.karmada.io/namespace: karmada-es-cluster1\n\
+    \  creationTimestamp: null\n  finalizers:\n  - agent.ahihi.ahuhu/finalizer\n  generation: 1\n  labels:\n\
+    \    karmada.io/managed: \"true\"\n    migrate-checkpoint: checkpoint-upf-test-pod\n    migrate-engine:\
+    \ engine.ahihi.ahuhu\n    propagationpolicy.karmada.io/permanent-id: b82d91f9-5a5e-4f4a-a67f-b6122cef9a7f\n\
+    \    resourcebinding.karmada.io/permanent-id: e479b6d7-52b1-4dc2-983a-fb5ba67a5c68\n    work.karmada.io/permanent-id:\
+    \ 0765c4f8-2999-487a-a82f-03e15961dc18\n  name: upf-test-pod\n  namespace: default\nspec:\n  affinity:\n\
+    \    nodeAffinity:\n      requiredDuringSchedulingIgnoredDuringExecution:\n        nodeSelectorTerms:\n\
+    \        - matchExpressions:\n          - key: kubernetes.io/hostname\n            operator: NotIn\n\
+    \            values:\n            - ip-192-168-10-12\n  containers:\n  - image: docker.io/kiemtcb/upf-test:nextmn-test-not-debug\n\
+    \    imagePullPolicy: Always\n    name: upf-test-container\n    resources: {}\n    securityContext:\n\
+    \      privileged: true\n    terminationMessagePath: /dev/termination-log\n    terminationMessagePolicy:\
+    \ File\n    volumeMounts:\n    - mountPath: /home/sesion_manager/config.yaml\n      name: session-manager-config\n\
+    \      subPath: config.yaml\n    - mountPath: /config.yaml\n      name: config\n      subPath: config.yaml\n\
+    \  dnsPolicy: ClusterFirst\n  enableServiceLinks: true\n  preemptionPolicy: PreemptLowerPriority\n\
+    \  priority: 0\n  restartPolicy: Always\n  schedulerName: default-scheduler\n  securityContext: {}\n\
+    \  serviceAccount: default\n  serviceAccountName: default\n  terminationGracePeriodSeconds: 30\n \
+    \ tolerations:\n  - effect: NoExecute\n    key: node.kubernetes.io/not-ready\n    operator: Exists\n\
+    \    tolerationSeconds: 300\n  - effect: NoExecute\n    key: node.kubernetes.io/unreachable\n    operator:\
+    \ Exists\n    tolerationSeconds: 300\n  volumes:\n  - configMap:\n      defaultMode: 420\n      name:\
+    \ session-manager-configmap\n    name: session-manager-config\n  - configMap:\n      defaultMode:\
+    \ 420\n      name: config-upf-configmap\n    name: config\nstatus: {}\n"
+kind: ConfigMap
+metadata:
+  name: checkpoint-upf-test-pod-upf-test-pod
+  namespace: default
+  ownerReferences:
+  - apiVersion: migrate.ahihi.ahuhu/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Checkpoint
+    name: checkpoint-upf-test-pod
+    uid: 28ee50f7-054a-4c6f-a4ea-827adeabddcb

@@ -1,0 +1,51 @@
+clusterName: cluster1-control-plane
+exportedAt: '2026-07-08'
+accessPath: local -> 3.147.195.93 (jump) -> 192.168.20.20 (ubuntu)
+kubernetesVersion: v1.34.7
+cni: cilium (v1.15.4, tunnel routing mode, cluster-pool-ipv4-cidr 10.245.0.0/16)
+multiNetwork: multus-cni (thick, snapshot) + NetworkAttachmentDefinitions n3-conf/n4-conf/n6-conf
+namespaces:
+- agent-system
+- default
+- karmada-cluster
+- kube-node-lease
+- kube-public
+- kube-system
+- migrate-system
+nodes:
+- name: ip-192-168-20-20
+  roles: control-plane
+  internalIP: 192.168.20.20
+  kubeletVersion: v1.34.7
+  containerRuntimeVersion: cri-o://1.34.7
+  osImage: Ubuntu 22.04.5 LTS
+  kernelVersion: 6.8.0-1057-aws
+  architecture: amd64
+  podCIDR: 10.245.0.0/24
+  allocatable:
+    cpu: '4'
+    memory: 16064536Ki
+    pods: '110'
+- name: ip-192-168-20-21
+  roles: worker
+  internalIP: 192.168.20.21
+  kubeletVersion: v1.34.7
+  containerRuntimeVersion: cri-o://1.34.7
+  osImage: Ubuntu 22.04.5 LTS
+  kernelVersion: 6.8.0-1057-aws
+  architecture: amd64
+  podCIDR: 10.245.1.0/24
+  allocatable:
+    cpu: '4'
+    memory: 16064528Ki
+    pods: '110'
+notes:
+- No StorageClass defined on this cluster.
+- karmada-cluster namespace indicates this cluster is registered as a member of a Karmada fleet; member-cluster
+  kubeconfig Secret(s) in that namespace were NOT exported (see README).
+- agent-controller-manager (namespace agent-system) is a DaemonSet of unclear/custom purpose (image docker.io/kiemtcb/controller-migrate:agent);
+  it has its own ClusterRole/ClusterRoleBinding (agent-manager-role, agent-metrics-*) but no CRDs of its
+  own -- captured as-is.
+- migrate.ahihi.ahuhu CRDs (Checkpoint/Restore) and their controller implement custom pod checkpoint/restore,
+  related to UPF live-migration work; one live Checkpoint CR (checkpoint-upf-test-pod) was observed and
+  exported.

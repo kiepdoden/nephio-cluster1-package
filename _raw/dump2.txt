@@ -1,0 +1,992 @@
+=====RESOURCE:cilium-clusterrole-full=====
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: cilium
+    name: cilium
+    resourceVersion: "584"
+    uid: a3fbafd3-cf70-4456-ae38-4e05dc83a215
+  rules:
+  - apiGroups:
+    - networking.k8s.io
+    resources:
+    - networkpolicies
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - discovery.k8s.io
+    resources:
+    - endpointslices
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    resources:
+    - namespaces
+    - services
+    - pods
+    - endpoints
+    - nodes
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - apiextensions.k8s.io
+    resources:
+    - customresourcedefinitions
+    verbs:
+    - list
+    - watch
+    - get
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumloadbalancerippools
+    - ciliumbgppeeringpolicies
+    - ciliumbgpnodeconfigs
+    - ciliumbgpadvertisements
+    - ciliumbgppeerconfigs
+    - ciliumclusterwideenvoyconfigs
+    - ciliumclusterwidenetworkpolicies
+    - ciliumegressgatewaypolicies
+    - ciliumendpoints
+    - ciliumendpointslices
+    - ciliumenvoyconfigs
+    - ciliumidentities
+    - ciliumlocalredirectpolicies
+    - ciliumnetworkpolicies
+    - ciliumnodes
+    - ciliumnodeconfigs
+    - ciliumcidrgroups
+    - ciliuml2announcementpolicies
+    - ciliumpodippools
+    verbs:
+    - list
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumidentities
+    - ciliumendpoints
+    - ciliumnodes
+    verbs:
+    - create
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumidentities
+    verbs:
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumendpoints
+    verbs:
+    - delete
+    - get
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumnodes
+    - ciliumnodes/status
+    verbs:
+    - get
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumnetworkpolicies/status
+    - ciliumclusterwidenetworkpolicies/status
+    - ciliumendpoints/status
+    - ciliumendpoints
+    - ciliuml2announcementpolicies/status
+    - ciliumbgpnodeconfigs/status
+    verbs:
+    - patch
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: cilium
+    name: cilium-operator
+    resourceVersion: "585"
+    uid: 9b078135-6c15-4c35-b78d-650df5c5ab2a
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - pods
+    verbs:
+    - get
+    - list
+    - watch
+    - delete
+  - apiGroups:
+    - ""
+    resources:
+    - nodes
+    verbs:
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    resources:
+    - nodes
+    - nodes/status
+    verbs:
+    - patch
+  - apiGroups:
+    - discovery.k8s.io
+    resources:
+    - endpointslices
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    resources:
+    - services/status
+    verbs:
+    - update
+    - patch
+  - apiGroups:
+    - ""
+    resources:
+    - namespaces
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    resources:
+    - services
+    - endpoints
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumnetworkpolicies
+    - ciliumclusterwidenetworkpolicies
+    verbs:
+    - create
+    - update
+    - deletecollection
+    - patch
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumnetworkpolicies/status
+    - ciliumclusterwidenetworkpolicies/status
+    verbs:
+    - patch
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumendpoints
+    - ciliumidentities
+    verbs:
+    - delete
+    - list
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumidentities
+    verbs:
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumnodes
+    verbs:
+    - create
+    - update
+    - get
+    - list
+    - watch
+    - delete
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumnodes/status
+    verbs:
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumendpointslices
+    - ciliumenvoyconfigs
+    - ciliumbgppeerconfigs
+    - ciliumbgpadvertisements
+    - ciliumbgpnodeconfigs
+    verbs:
+    - create
+    - update
+    - get
+    - list
+    - watch
+    - delete
+    - patch
+  - apiGroups:
+    - apiextensions.k8s.io
+    resources:
+    - customresourcedefinitions
+    verbs:
+    - create
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - apiextensions.k8s.io
+    resourceNames:
+    - ciliumloadbalancerippools.cilium.io
+    - ciliumbgppeeringpolicies.cilium.io
+    - ciliumbgpclusterconfigs.cilium.io
+    - ciliumbgppeerconfigs.cilium.io
+    - ciliumbgpadvertisements.cilium.io
+    - ciliumbgpnodeconfigs.cilium.io
+    - ciliumbgpnodeconfigoverrides.cilium.io
+    - ciliumclusterwideenvoyconfigs.cilium.io
+    - ciliumclusterwidenetworkpolicies.cilium.io
+    - ciliumegressgatewaypolicies.cilium.io
+    - ciliumendpoints.cilium.io
+    - ciliumendpointslices.cilium.io
+    - ciliumenvoyconfigs.cilium.io
+    - ciliumexternalworkloads.cilium.io
+    - ciliumidentities.cilium.io
+    - ciliumlocalredirectpolicies.cilium.io
+    - ciliumnetworkpolicies.cilium.io
+    - ciliumnodes.cilium.io
+    - ciliumnodeconfigs.cilium.io
+    - ciliumcidrgroups.cilium.io
+    - ciliuml2announcementpolicies.cilium.io
+    - ciliumpodippools.cilium.io
+    resources:
+    - customresourcedefinitions
+    verbs:
+    - update
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumloadbalancerippools
+    - ciliumpodippools
+    - ciliumbgpclusterconfigs
+    - ciliumbgpnodeconfigoverrides
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumpodippools
+    verbs:
+    - create
+  - apiGroups:
+    - cilium.io
+    resources:
+    - ciliumloadbalancerippools/status
+    verbs:
+    - patch
+  - apiGroups:
+    - coordination.k8s.io
+    resources:
+    - leases
+    verbs:
+    - create
+    - get
+    - update
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:cilium-clusterrolebinding-full=====
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: cilium
+    name: cilium
+    resourceVersion: "587"
+    uid: 5ca5c899-fd02-4821-b3f2-f398bc79fb1b
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: cilium
+  subjects:
+  - kind: ServiceAccount
+    name: cilium
+    namespace: kube-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: cilium
+    name: cilium-operator
+    resourceVersion: "586"
+    uid: 3846c01d-e297-49fe-ba21-371c6a3d0aed
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: cilium-operator
+  subjects:
+  - kind: ServiceAccount
+    name: cilium-operator
+    namespace: kube-system
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:multus-clusterrole-full=====
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"multus"},"rules":[{"apiGroups":["k8s.cni.cncf.io"],"resources":["*"],"verbs":["*"]},{"apiGroups":[""],"resources":["pods","pods/status"],"verbs":["get","list","update","watch"]},{"apiGroups":["","events.k8s.io"],"resources":["events"],"verbs":["create","patch","update"]}]}
+  creationTimestamp: "2026-04-28T05:30:57Z"
+  name: multus
+  resourceVersion: "18846"
+  uid: 19a137f0-a74b-446a-bb79-5b2c0c13a50a
+rules:
+- apiGroups:
+  - k8s.cni.cncf.io
+  resources:
+  - '*'
+  verbs:
+  - '*'
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - pods/status
+  verbs:
+  - get
+  - list
+  - update
+  - watch
+- apiGroups:
+  - ""
+  - events.k8s.io
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+  - update
+=====RESOURCE:multus-clusterrolebinding-full=====
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"annotations":{},"name":"multus"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"ClusterRole","name":"multus"},"subjects":[{"kind":"ServiceAccount","name":"multus","namespace":"kube-system"}]}
+  creationTimestamp: "2026-04-28T05:30:57Z"
+  name: multus
+  resourceVersion: "18848"
+  uid: d1160f57-ddb1-477b-a489-fc8eb09f1eec
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: multus
+subjects:
+- kind: ServiceAccount
+  name: multus
+  namespace: kube-system
+=====RESOURCE:migrate-clusterrole-full=====
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-checkpoint-admin-role"},"rules":[{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints"],"verbs":["*"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints/status"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:45Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-checkpoint-admin-role
+    resourceVersion: "2076"
+    uid: 47fc375b-d937-4692-b0fe-368882cf2cd7
+  rules:
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints
+    verbs:
+    - '*'
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints/status
+    verbs:
+    - get
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-checkpoint-editor-role"},"rules":[{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints"],"verbs":["create","delete","get","list","patch","update","watch"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints/status"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:45Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-checkpoint-editor-role
+    resourceVersion: "2079"
+    uid: ef69f6f6-0792-4573-a1b5-b79200ee6278
+  rules:
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints/status
+    verbs:
+    - get
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-checkpoint-viewer-role"},"rules":[{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints"],"verbs":["get","list","watch"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints/status"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:45Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-checkpoint-viewer-role
+    resourceVersion: "2080"
+    uid: 13d09ce0-9424-434f-843d-c1c0344fbd2d
+  rules:
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints/status
+    verbs:
+    - get
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"migrate-manager-role"},"rules":[{"apiGroups":[""],"resources":["configmaps","nodes","pods"],"verbs":["*"]},{"apiGroups":[""],"resources":["nodes/checkpoint","nodes/proxy"],"verbs":["create","delete","get","list","patch","watch"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints","restores"],"verbs":["*"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints/finalizers","restores/finalizers"],"verbs":["update"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["checkpoints/status","restores/status"],"verbs":["get","patch","update"]}]}
+    creationTimestamp: "2026-04-28T03:36:46Z"
+    name: migrate-manager-role
+    resourceVersion: "2082"
+    uid: 0cdd5db7-6acd-421e-a174-3e635402ab19
+  rules:
+  - apiGroups:
+    - ""
+    resources:
+    - configmaps
+    - nodes
+    - pods
+    verbs:
+    - '*'
+  - apiGroups:
+    - ""
+    resources:
+    - nodes/checkpoint
+    - nodes/proxy
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - watch
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints
+    - restores
+    verbs:
+    - '*'
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints/finalizers
+    - restores/finalizers
+    verbs:
+    - update
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - checkpoints/status
+    - restores/status
+    verbs:
+    - get
+    - patch
+    - update
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"migrate-metrics-auth-role"},"rules":[{"apiGroups":["authentication.k8s.io"],"resources":["tokenreviews"],"verbs":["create"]},{"apiGroups":["authorization.k8s.io"],"resources":["subjectaccessreviews"],"verbs":["create"]}]}
+    creationTimestamp: "2026-04-28T03:36:47Z"
+    name: migrate-metrics-auth-role
+    resourceVersion: "2083"
+    uid: 29b9f407-94e0-49d9-8b6c-cdf7f80f30d6
+  rules:
+  - apiGroups:
+    - authentication.k8s.io
+    resources:
+    - tokenreviews
+    verbs:
+    - create
+  - apiGroups:
+    - authorization.k8s.io
+    resources:
+    - subjectaccessreviews
+    verbs:
+    - create
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"name":"migrate-metrics-reader"},"rules":[{"nonResourceURLs":["/metrics"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:47Z"
+    name: migrate-metrics-reader
+    resourceVersion: "2087"
+    uid: 60141d35-b4fe-46c8-aa67-3256ce3ea894
+  rules:
+  - nonResourceURLs:
+    - /metrics
+    verbs:
+    - get
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-restore-admin-role"},"rules":[{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["restores"],"verbs":["*"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["restores/status"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:48Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-restore-admin-role
+    resourceVersion: "2089"
+    uid: 200f6619-9ef7-468f-8df5-5461aca25092
+  rules:
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - restores
+    verbs:
+    - '*'
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - restores/status
+    verbs:
+    - get
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-restore-editor-role"},"rules":[{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["restores"],"verbs":["create","delete","get","list","patch","update","watch"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["restores/status"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:48Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-restore-editor-role
+    resourceVersion: "2090"
+    uid: f4168e96-eebe-4b57-b428-2810eb1865d2
+  rules:
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - restores
+    verbs:
+    - create
+    - delete
+    - get
+    - list
+    - patch
+    - update
+    - watch
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - restores/status
+    verbs:
+    - get
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRole","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-restore-viewer-role"},"rules":[{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["restores"],"verbs":["get","list","watch"]},{"apiGroups":["migrate.ahihi.ahuhu"],"resources":["restores/status"],"verbs":["get"]}]}
+    creationTimestamp: "2026-04-28T03:36:49Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-restore-viewer-role
+    resourceVersion: "2092"
+    uid: f64783a8-b263-40b1-b3a4-a56fe2d59b24
+  rules:
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - restores
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - migrate.ahihi.ahuhu
+    resources:
+    - restores/status
+    verbs:
+    - get
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:migrate-clusterrolebinding-full=====
+apiVersion: v1
+items:
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-manager-rolebinding"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"ClusterRole","name":"migrate-manager-role"},"subjects":[{"kind":"ServiceAccount","name":"migrate-controller-manager","namespace":"migrate-system"}]}
+    creationTimestamp: "2026-04-28T03:36:50Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-manager-rolebinding
+    resourceVersion: "2098"
+    uid: 7b373af1-c8b9-4b21-a3e8-612a0c53191d
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: migrate-manager-role
+  subjects:
+  - kind: ServiceAccount
+    name: migrate-controller-manager
+    namespace: migrate-system
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRoleBinding
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"rbac.authorization.k8s.io/v1","kind":"ClusterRoleBinding","metadata":{"annotations":{},"name":"migrate-metrics-auth-rolebinding"},"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"ClusterRole","name":"migrate-metrics-auth-role"},"subjects":[{"kind":"ServiceAccount","name":"migrate-controller-manager","namespace":"migrate-system"}]}
+    creationTimestamp: "2026-04-28T03:36:50Z"
+    name: migrate-metrics-auth-rolebinding
+    resourceVersion: "2099"
+    uid: 3962d4dd-f0f0-4e60-b6f2-3e365c2c430b
+  roleRef:
+    apiGroup: rbac.authorization.k8s.io
+    kind: ClusterRole
+    name: migrate-metrics-auth-role
+  subjects:
+  - kind: ServiceAccount
+    name: migrate-controller-manager
+    namespace: migrate-system
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:agent-deploy-or-ds=====
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    deprecated.daemonset.template.generation: "2"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"DaemonSet","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"agent","control-plane":"controller-manager"},"name":"agent-controller-manager","namespace":"agent-system"},"spec":{"selector":{"matchLabels":{"app.kubernetes.io/name":"agent","control-plane":"controller-manager"}},"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/default-container":"manager"},"labels":{"app.kubernetes.io/name":"agent","control-plane":"controller-manager"}},"spec":{"containers":[{"args":["--health-probe-bind-address=:8081"],"command":["./manager"],"env":[{"name":"NODE_NAME","valueFrom":{"fieldRef":{"fieldPath":"spec.nodeName"}}}],"image":"kiemtcb/controller-migrate:agent","livenessProbe":{"httpGet":{"path":"/healthz","port":8081},"initialDelaySeconds":15,"periodSeconds":20},"name":"manager","ports":[],"readinessProbe":{"httpGet":{"path":"/readyz","port":8081},"initialDelaySeconds":5,"periodSeconds":10},"resources":{"limits":{"cpu":"500m","memory":"128Mi"},"requests":{"cpu":"10m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":true,"capabilities":{"add":["SYS_ADMIN"]},"privileged":true},"volumeMounts":[{"mountPath":"/var/lib/kubelet/checkpoints/","name":"checkpoint-volume"}]}],"securityContext":{"runAsNonRoot":false,"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"agent-controller-manager","terminationGracePeriodSeconds":10,"volumes":[{"hostPath":{"path":"/var/lib/kubelet/checkpoints/","type":"DirectoryOrCreate"},"name":"checkpoint-volume"}]}}}}
+  creationTimestamp: "2026-04-28T03:37:03Z"
+  generation: 2
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: agent
+    control-plane: controller-manager
+  name: agent-controller-manager
+  namespace: agent-system
+  resourceVersion: "5338106"
+  uid: ba717ee0-1619-44ef-9b15-ff49c8f6995b
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agent
+      control-plane: controller-manager
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: manager
+        kubectl.kubernetes.io/restartedAt: "2026-05-30T15:10:53+07:00"
+      labels:
+        app.kubernetes.io/name: agent
+        control-plane: controller-manager
+    spec:
+      containers:
+      - args:
+        - --health-probe-bind-address=:8081
+        command:
+        - ./manager
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: kiemtcb/controller-migrate:agent
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: true
+          capabilities:
+            add:
+            - SYS_ADMIN
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /var/lib/kubelet/checkpoints/
+          name: checkpoint-volume
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: false
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: agent-controller-manager
+      serviceAccountName: agent-controller-manager
+      terminationGracePeriodSeconds: 10
+      volumes:
+      - hostPath:
+          path: /var/lib/kubelet/checkpoints/
+          type: DirectoryOrCreate
+        name: checkpoint-volume
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+status:
+  currentNumberScheduled: 1
+  desiredNumberScheduled: 1
+  numberAvailable: 1
+  numberMisscheduled: 0
+  numberReady: 1
+  observedGeneration: 2
+  updatedNumberScheduled: 1
+=====RESOURCE:agent-svc=====
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"agent","control-plane":"controller-manager"},"name":"agent-controller-manager-metrics-service","namespace":"agent-system"},"spec":{"ports":[{"name":"https","port":8443,"protocol":"TCP","targetPort":8443}],"selector":{"app.kubernetes.io/name":"agent","control-plane":"controller-manager"}}}
+  creationTimestamp: "2026-04-28T03:37:02Z"
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: agent
+    control-plane: controller-manager
+  name: agent-controller-manager-metrics-service
+  namespace: agent-system
+  resourceVersion: "2166"
+  uid: 58389f37-ce68-42cf-9571-b05feb208e2b
+spec:
+  clusterIP: 10.104.171.161
+  clusterIPs:
+  - 10.104.171.161
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    app.kubernetes.io/name: agent
+    control-plane: controller-manager
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
+=====RESOURCE:agent-sa=====
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"ServiceAccount","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"agent"},"name":"agent-controller-manager","namespace":"agent-system"}}
+    creationTimestamp: "2026-04-28T03:36:58Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: agent
+    name: agent-controller-manager
+    namespace: agent-system
+    resourceVersion: "2146"
+    uid: f7287ac7-13e3-4975-87da-235ff6de8804
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-04-28T03:36:57Z"
+    name: default
+    namespace: agent-system
+    resourceVersion: "2139"
+    uid: ae2d1fdd-5af9-443d-9548-a5f5c9e14fd9
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:agent-clusterroles-list=====
+clusterrole.rbac.authorization.k8s.io/agent-manager-role
+clusterrole.rbac.authorization.k8s.io/agent-metrics-auth-role
+clusterrole.rbac.authorization.k8s.io/agent-metrics-reader
+=====RESOURCE:agent-clusterrolebindings-list=====
+clusterrolebinding.rbac.authorization.k8s.io/agent-manager-rolebinding
+clusterrolebinding.rbac.authorization.k8s.io/agent-metrics-auth-rolebinding
+=====RESOURCE:karmada-ns=====
+apiVersion: v1
+kind: Namespace
+metadata:
+  creationTimestamp: "2026-04-28T10:43:15Z"
+  labels:
+    karmada.io/system: "true"
+    kubernetes.io/metadata.name: karmada-cluster
+  name: karmada-cluster
+  resourceVersion: "64470"
+  uid: e9d56eba-2743-481b-a822-1d2d6ee914f0
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active
+=====RESOURCE:karmada-all=====
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    ca.crt: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBTCCAe2gAwIBAgIISVbe2CfVfgAwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+      AxMKa3ViZXJuZXRlczAeFw0yNjA0MjgwMzE5MjRaFw0zNjA0MjUwMzI0MjRaMBUx
+      EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+      AoIBAQDhysjBazm3aF0u+7MwPg9dW7RJXVe1SkW0lr1zh+80sbbsyJ6Fq5imab5t
+      ubox62WO7L9GrnapGQBz/R0wy6McFMbGep+YJGKHHeosld4rcC4kgkVVHPCt5T4f
+      i9wkgxF5dKcIGAH52Ga1q/0NDG5PC2aObtbFAZmjVRpwmeitGodzIiHiS+ufLE7r
+      QNGiAJL/oq7UNF0f8TtDNxptJYuh0RhMa3mjyuMGbQKMOKHl3c5R4Vxqqwx+oTiF
+      NYcoGtfyF+imIJHjk6zFXVdkJCfgdjdPwtEDdPl1MigmA5lSHicF2nF32bB/mP6l
+      3B4VKZfMRPVszW3VBD2CINDFpcMVAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+      BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQjil2uhrV0Duz9wf2xzNHU/1hIHDAV
+      BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQAbu35UEHVN
+      YfTntmf+JucAJYU6NrJZs7hidDzjScUZL+7nCNPt5q1w3IivmVDoYx9GtRahB+0i
+      91QiIQHwqqAzaYS2XHIPUAT60rQWqEuplWkL8WAjoeF+1WptY5XpoPpXS2DEU6Sa
+      6IiHFjCSy+U6OX/Rsc/wfe/riJ2NJ6djjMYwpXJwhgXHOcwaEl84ckLs41nInjin
+      A/6U5mAF4PdN/98XC7gaS4r9Fa1BzG3sXFG4qinnbyWJG/tiJtdmObF/1QlWRiTq
+      5oREtfLiD5oB4RdNESQuzGqj+mz7leYD+6qP2tfbGrxZDIu9VI31QKGskpGoR4bB
+      IGcuJkNXYxwJ
+      -----END CERTIFICATE-----
+  kind: ConfigMap
+  metadata:
+    annotations:
+      kubernetes.io/description: Contains a CA bundle that can be used to verify the
+        kube-apiserver when using internal endpoints such as the internal service
+        IP or kubernetes.default.svc. No other usage is guaranteed across distributions
+        of Kubernetes clusters.
+    creationTimestamp: "2026-04-28T10:43:15Z"
+    name: kube-root-ca.crt
+    namespace: karmada-cluster
+    resourceVersion: "64473"
+    uid: aa4c561c-8e78-465c-845a-b8796bf2e617
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:karmada-secrets-names-only=====
+karmada-cluster1       kubernetes.io/service-account-token
+karmada-impersonator   kubernetes.io/service-account-token
+=====RESOURCE:DONE=====
+ok

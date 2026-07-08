@@ -1,0 +1,14 @@
+apiVersion: migrate.ahihi.ahuhu/v1
+kind: Checkpoint
+metadata:
+  finalizers:
+  - checkpoint.ahihi.ahuhu/finalizer
+  name: checkpoint-upf-test-pod
+  namespace: default
+spec:
+  imageRepository:
+    secret:
+      name: secret-basic-auth
+  target:
+  - pod:
+      name: upf-test-pod

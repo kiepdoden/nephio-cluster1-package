@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: migrate
+    control-plane: controller-manager
+    kubernetes.io/metadata.name: migrate-system
+  name: migrate-system
+spec:
+  finalizers:
+  - kubernetes

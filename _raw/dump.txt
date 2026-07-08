@@ -1,0 +1,1988 @@
+=====RESOURCE:nodes=====
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-04-28T03:24:41Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: ip-192-168-20-20
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/control-plane: ""
+      node.kubernetes.io/exclude-from-external-load-balancers: ""
+    name: ip-192-168-20-20
+    resourceVersion: "7223055"
+    uid: cb40c4e1-93ab-438a-bcbb-bb333805ebab
+  spec:
+    podCIDR: 10.245.0.0/24
+    podCIDRs:
+    - 10.245.0.0/24
+    taints:
+    - effect: NoSchedule
+      key: node-role.kubernetes.io/control-plane
+  status:
+    addresses:
+    - address: 192.168.20.20
+      type: InternalIP
+    - address: ip-192-168-20-20
+      type: Hostname
+    allocatable:
+      cpu: "4"
+      ephemeral-storage: "27921855237"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 16064536Ki
+      pods: "110"
+    capacity:
+      cpu: "4"
+      ephemeral-storage: 30297152Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 16166936Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-04-28T03:26:31Z"
+      lastTransitionTime: "2026-04-28T03:26:31Z"
+      message: Cilium is running on this node
+      reason: CiliumIsUp
+      status: "False"
+      type: NetworkUnavailable
+    - lastHeartbeatTime: "2026-07-08T02:59:19Z"
+      lastTransitionTime: "2026-04-28T03:24:40Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-07-08T02:59:19Z"
+      lastTransitionTime: "2026-04-28T03:24:40Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-07-08T02:59:19Z"
+      lastTransitionTime: "2026-04-28T03:24:40Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-07-08T02:59:19Z"
+      lastTransitionTime: "2026-04-28T03:24:41Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - quay.io/cilium/cilium@sha256:13478d25d3f1f53788205988d57342f3898a6ffa2ce6384c3aa03d5002dd3160
+      - quay.io/cilium/cilium@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+      sizeBytes: 587707429
+    - names:
+      - ghcr.io/k8snetworkplumbingwg/multus-cni@sha256:79687f27eeacd03c6ba0e45f6cc758b7f5315a77373b3bd1364d5ccb749bc445
+      - ghcr.io/k8snetworkplumbingwg/multus-cni@sha256:7b87a3fd7436d5cf968cefd5d4f062240ff1a5ec168bb5c950b9da7dc14fdf55
+      - ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick
+      sizeBytes: 421632727
+    - names:
+      - registry.k8s.io/kube-apiserver@sha256:964500f9854a87afabfb67fdef607c5b834db346b31d0b9a295b805f359b2a91
+      - registry.k8s.io/kube-apiserver@sha256:b96b8464d152a24c81d7f0435fd2198f8486970cd26a9e0e9c20826c73d1441c
+      - registry.k8s.io/kube-apiserver:v1.34.7
+      sizeBytes: 89292394
+    - names:
+      - quay.io/cilium/operator-generic@sha256:114e90fb687f792921b90c5c6112a454fc62bc003df670acbe7a90391bd7086e
+      - quay.io/cilium/operator-generic@sha256:404890a83cca3f28829eb7e54c1564bb6904708cdb7be04ebe69c2b60f164e9a
+      sizeBytes: 89265720
+    - names:
+      - registry.k8s.io/kube-controller-manager@sha256:7d759bdc4fef10a3fc1ad60ce9439d58e1a4df7ebb22751f7cc0201ce55f280b
+      - registry.k8s.io/kube-controller-manager@sha256:9f358eba69169c82288c5a2a3a243d782e83c60f12ca005d30c14a1c702bba60
+      - registry.k8s.io/kube-controller-manager:v1.34.7
+      sizeBytes: 76193232
+    - names:
+      - registry.k8s.io/coredns/coredns@sha256:4f7a57135719628cf2070c5e3cbde64b013e90d4c560c5ecbf14004181f91998
+      - registry.k8s.io/coredns/coredns@sha256:e8c262566636e6bc340ece6473b0eed193cad045384401529721ddbe6463d31c
+      - registry.k8s.io/coredns/coredns:v1.12.1
+      sizeBytes: 76103547
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:062519bc0a14769e2f98c6bdff7816a17e6252de3f3c9cb102e6be33fe38d9e2
+      - registry.k8s.io/kube-proxy@sha256:3af813bc10e3fe1771cac0902c0ba88a36db53b95afa4fd64ec30587c337be93
+      - registry.k8s.io/kube-proxy:v1.34.7
+      sizeBytes: 73034137
+    - names:
+      - registry.k8s.io/etcd@sha256:042ef9c02799eb9303abf1aa99b09f09d94b8ee3ba0c2dd3f42dc4e1d3dce534
+      - registry.k8s.io/etcd@sha256:28cf8781a30d69c2e3a969764548497a949a363840e1de34e014608162644778
+      - registry.k8s.io/etcd:3.6.5-0
+      sizeBytes: 63585106
+    - names:
+      - registry.k8s.io/kube-scheduler@sha256:2c9e60f3446fa083c5752c5fc20a2101e7f73d285d25b20c9453c826900fc1ba
+      - registry.k8s.io/kube-scheduler@sha256:4ab32f707ff84beaac431797999707757b885196b0b9a52d29cb67f95efce7c1
+      - registry.k8s.io/kube-scheduler:v1.34.7
+      sizeBytes: 54042064
+    - names:
+      - registry.k8s.io/pause@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
+      - registry.k8s.io/pause@sha256:e5b941ef8f71de54dc3a13398226c269ba217d06650a21bd3afcf9d890cf1f41
+      - registry.k8s.io/pause:3.10.1
+      sizeBytes: 742092
+    nodeInfo:
+      architecture: amd64
+      bootID: 6f049229-97e6-4b24-9208-12d2dabbbe0d
+      containerRuntimeVersion: cri-o://1.34.7
+      kernelVersion: 6.8.0-1057-aws
+      kubeProxyVersion: ""
+      kubeletVersion: v1.34.7
+      machineID: ec28f4aad2f4735c30bf58ab47578e28
+      operatingSystem: linux
+      osImage: Ubuntu 22.04.5 LTS
+      systemUUID: ec22f1f0-a220-1171-8775-fa2ed6621a3e
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: crun
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      node.alpha.kubernetes.io/ttl: "0"
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2026-04-28T03:24:54Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/os: linux
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: ip-192-168-20-21
+      kubernetes.io/os: linux
+    name: ip-192-168-20-21
+    resourceVersion: "7223096"
+    uid: 3589e3db-8bdb-4f5d-96b5-3f525992cc98
+  spec:
+    podCIDR: 10.245.1.0/24
+    podCIDRs:
+    - 10.245.1.0/24
+  status:
+    addresses:
+    - address: 192.168.20.21
+      type: InternalIP
+    - address: ip-192-168-20-21
+      type: Hostname
+    allocatable:
+      cpu: "4"
+      ephemeral-storage: "27921855237"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 16064528Ki
+      pods: "110"
+    capacity:
+      cpu: "4"
+      ephemeral-storage: 30297152Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 16166928Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2026-04-28T03:26:38Z"
+      lastTransitionTime: "2026-04-28T03:26:38Z"
+      message: Cilium is running on this node
+      reason: CiliumIsUp
+      status: "False"
+      type: NetworkUnavailable
+    - lastHeartbeatTime: "2026-07-08T02:59:36Z"
+      lastTransitionTime: "2026-04-28T03:24:54Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2026-07-08T02:59:36Z"
+      lastTransitionTime: "2026-04-28T03:24:54Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2026-07-08T02:59:36Z"
+      lastTransitionTime: "2026-04-28T03:24:54Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2026-07-08T02:59:36Z"
+      lastTransitionTime: "2026-04-28T03:24:54Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    features:
+      supplementalGroupsPolicy: true
+    images:
+    - names:
+      - docker.io/kiemtcb/controller-migrate@sha256:ac1ae4e3661409bcbeeea85b237bd5c3dda699d58af15a898defd414cd5c90d0
+      - docker.io/kiemtcb/controller-migrate:agent
+      sizeBytes: 5581999104
+    - names:
+      - quay.io/cilium/cilium@sha256:13478d25d3f1f53788205988d57342f3898a6ffa2ce6384c3aa03d5002dd3160
+      - quay.io/cilium/cilium@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+      sizeBytes: 587707429
+    - names:
+      - ghcr.io/k8snetworkplumbingwg/multus-cni@sha256:79687f27eeacd03c6ba0e45f6cc758b7f5315a77373b3bd1364d5ccb749bc445
+      - ghcr.io/k8snetworkplumbingwg/multus-cni@sha256:7b87a3fd7436d5cf968cefd5d4f062240ff1a5ec168bb5c950b9da7dc14fdf55
+      - ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick
+      sizeBytes: 421632727
+    - names:
+      - docker.io/kiemtcb/upf-test@sha256:913e2c2346d13eb1cb2985c83e0b5e585296db8e003a3ddd8871a602c9dfa71f
+      - docker.io/kiemtcb/upf-test:nextmn-test-not-debug
+      sizeBytes: 233566477
+    - names:
+      - quay.io/cilium/operator-generic@sha256:114e90fb687f792921b90c5c6112a454fc62bc003df670acbe7a90391bd7086e
+      - quay.io/cilium/operator-generic@sha256:404890a83cca3f28829eb7e54c1564bb6904708cdb7be04ebe69c2b60f164e9a
+      sizeBytes: 89265720
+    - names:
+      - registry.k8s.io/kube-proxy@sha256:062519bc0a14769e2f98c6bdff7816a17e6252de3f3c9cb102e6be33fe38d9e2
+      - registry.k8s.io/kube-proxy@sha256:3af813bc10e3fe1771cac0902c0ba88a36db53b95afa4fd64ec30587c337be93
+      - registry.k8s.io/kube-proxy:v1.34.7
+      sizeBytes: 73034137
+    - names:
+      - docker.io/kiemtcb/controller-migrate@sha256:daaa512cbbee7498705c592329daa6da548be47a1dbec0105a05f5e73bc32fda
+      - docker.io/kiemtcb/controller-migrate:checkpoint-restore-v1
+      sizeBytes: 72947809
+    - names:
+      - docker.io/curlimages/curl@sha256:b3f1fb2a51d923260350d21b8654bbc607164a987e2f7c84a0ac199a67df812a
+      - docker.io/curlimages/curl@sha256:eb411f0a02b75f2c2342dbc2f6579905979dd65f61f1b3047067829bb553d149
+      - docker.io/curlimages/curl:latest
+      sizeBytes: 24119744
+    - names:
+      - registry.k8s.io/pause@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
+      - registry.k8s.io/pause@sha256:e5b941ef8f71de54dc3a13398226c269ba217d06650a21bd3afcf9d890cf1f41
+      - registry.k8s.io/pause:3.10.1
+      sizeBytes: 742092
+    nodeInfo:
+      architecture: amd64
+      bootID: aa5559bb-570b-4861-9259-ccc9688fd17f
+      containerRuntimeVersion: cri-o://1.34.7
+      kernelVersion: 6.8.0-1057-aws
+      kubeProxyVersion: ""
+      kubeletVersion: v1.34.7
+      machineID: ec2dff65390900f74f5be55a5c02264b
+      operatingSystem: linux
+      osImage: Ubuntu 22.04.5 LTS
+      systemUUID: ec2e1a62-4f4c-a1f0-4f1c-a7213a6854f4
+    runtimeHandlers:
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: crun
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: runc
+    - features:
+        recursiveReadOnlyMounts: true
+        userNamespaces: true
+      name: ""
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:cilium-ds=====
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    deprecated.daemonset.template.generation: "2"
+    meta.helm.sh/release-name: cilium
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2026-04-28T03:26:06Z"
+  generation: 2
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cilium-agent
+    app.kubernetes.io/part-of: cilium
+    k8s-app: cilium
+  name: cilium
+  namespace: kube-system
+  resourceVersion: "5338081"
+  uid: 066d91ba-e100-45e5-8c99-cc34bff4a58f
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      k8s-app: cilium
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/apply-sysctl-overwrites: unconfined
+        container.apparmor.security.beta.kubernetes.io/cilium-agent: unconfined
+        container.apparmor.security.beta.kubernetes.io/clean-cilium-state: unconfined
+        container.apparmor.security.beta.kubernetes.io/mount-cgroup: unconfined
+        kubectl.kubernetes.io/restartedAt: "2026-04-29T07:40:24Z"
+      labels:
+        app.kubernetes.io/name: cilium-agent
+        app.kubernetes.io/part-of: cilium
+        k8s-app: cilium
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                k8s-app: cilium
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - --config-dir=/tmp/cilium/config-map
+        command:
+        - cilium-agent
+        env:
+        - name: K8S_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: CILIUM_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: CILIUM_CLUSTERMESH_CONFIG
+          value: /var/lib/cilium/clustermesh/
+        - name: GOMEMLIMIT
+          valueFrom:
+            resourceFieldRef:
+              divisor: "1"
+              resource: limits.memory
+        - name: KUBERNETES_SERVICE_HOST
+          value: 192.168.20.20
+        - name: KUBERNETES_SERVICE_PORT
+          value: "6443"
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        lifecycle:
+          postStart:
+            exec:
+              command:
+              - bash
+              - -c
+              - |
+                set -o errexit
+                set -o pipefail
+                set -o nounset
+
+                # When running in AWS ENI mode, it's likely that 'aws-node' has
+                # had a chance to install SNAT iptables rules. These can result
+                # in dropped traffic, so we should attempt to remove them.
+                # We do it using a 'postStart' hook since this may need to run
+                # for nodes which might have already been init'ed but may still
+                # have dangling rules. This is safe because there are no
+                # dependencies on anything that is part of the startup script
+                # itself, and can be safely run multiple times per node (e.g. in
+                # case of a restart).
+                if [[ "$(iptables-save | grep -E -c 'AWS-SNAT-CHAIN|AWS-CONNMARK-CHAIN')" != "0" ]];
+                then
+                    echo 'Deleting iptables rules created by the AWS CNI VPC plugin'
+                    iptables-save | grep -E -v 'AWS-SNAT-CHAIN|AWS-CONNMARK-CHAIN' | iptables-restore
+                fi
+                echo 'Done!'
+          preStop:
+            exec:
+              command:
+              - /cni-uninstall.sh
+        livenessProbe:
+          failureThreshold: 10
+          httpGet:
+            host: 127.0.0.1
+            httpHeaders:
+            - name: brief
+              value: "true"
+            path: /healthz
+            port: 9879
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: cilium-agent
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: 127.0.0.1
+            httpHeaders:
+            - name: brief
+              value: "true"
+            path: /healthz
+            port: 9879
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources: {}
+        securityContext:
+          capabilities:
+            add:
+            - CHOWN
+            - KILL
+            - NET_ADMIN
+            - NET_RAW
+            - IPC_LOCK
+            - SYS_MODULE
+            - SYS_ADMIN
+            - SYS_RESOURCE
+            - DAC_OVERRIDE
+            - FOWNER
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
+          seLinuxOptions:
+            level: s0
+            type: spc_t
+        startupProbe:
+          failureThreshold: 105
+          httpGet:
+            host: 127.0.0.1
+            httpHeaders:
+            - name: brief
+              value: "true"
+            path: /healthz
+            port: 9879
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 2
+          successThreshold: 1
+          timeoutSeconds: 1
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /host/proc/sys/net
+          name: host-proc-sys-net
+        - mountPath: /host/proc/sys/kernel
+          name: host-proc-sys-kernel
+        - mountPath: /sys/fs/bpf
+          mountPropagation: HostToContainer
+          name: bpf-maps
+        - mountPath: /var/run/cilium
+          name: cilium-run
+        - mountPath: /host/etc/cni/net.d
+          name: etc-cni-netd
+        - mountPath: /var/lib/cilium/clustermesh
+          name: clustermesh-secrets
+          readOnly: true
+        - mountPath: /lib/modules
+          name: lib-modules
+          readOnly: true
+        - mountPath: /run/xtables.lock
+          name: xtables-lock
+        - mountPath: /var/lib/cilium/tls/hubble
+          name: hubble-tls
+          readOnly: true
+        - mountPath: /tmp
+          name: tmp
+      dnsPolicy: ClusterFirst
+      hostNetwork: true
+      initContainers:
+      - command:
+        - cilium-dbg
+        - build-config
+        env:
+        - name: K8S_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: CILIUM_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: KUBERNETES_SERVICE_HOST
+          value: 192.168.20.20
+        - name: KUBERNETES_SERVICE_PORT
+          value: "6443"
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        name: config
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+      - command:
+        - sh
+        - -ec
+        - |
+          cp /usr/bin/cilium-mount /hostbin/cilium-mount;
+          nsenter --cgroup=/hostproc/1/ns/cgroup --mount=/hostproc/1/ns/mnt "${BIN_PATH}/cilium-mount" $CGROUP_ROOT;
+          rm /hostbin/cilium-mount
+        env:
+        - name: CGROUP_ROOT
+          value: /run/cilium/cgroupv2
+        - name: BIN_PATH
+          value: /opt/cni/bin
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        name: mount-cgroup
+        resources: {}
+        securityContext:
+          capabilities:
+            add:
+            - SYS_ADMIN
+            - SYS_CHROOT
+            - SYS_PTRACE
+            drop:
+            - ALL
+          seLinuxOptions:
+            level: s0
+            type: spc_t
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /hostproc
+          name: hostproc
+        - mountPath: /hostbin
+          name: cni-path
+      - command:
+        - sh
+        - -ec
+        - |
+          cp /usr/bin/cilium-sysctlfix /hostbin/cilium-sysctlfix;
+          nsenter --mount=/hostproc/1/ns/mnt "${BIN_PATH}/cilium-sysctlfix";
+          rm /hostbin/cilium-sysctlfix
+        env:
+        - name: BIN_PATH
+          value: /opt/cni/bin
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        name: apply-sysctl-overwrites
+        resources: {}
+        securityContext:
+          capabilities:
+            add:
+            - SYS_ADMIN
+            - SYS_CHROOT
+            - SYS_PTRACE
+            drop:
+            - ALL
+          seLinuxOptions:
+            level: s0
+            type: spc_t
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /hostproc
+          name: hostproc
+        - mountPath: /hostbin
+          name: cni-path
+      - args:
+        - mount | grep "/sys/fs/bpf type bpf" || mount -t bpf bpf /sys/fs/bpf
+        command:
+        - /bin/bash
+        - -c
+        - --
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        name: mount-bpf-fs
+        resources: {}
+        securityContext:
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /sys/fs/bpf
+          mountPropagation: Bidirectional
+          name: bpf-maps
+      - command:
+        - /init-container.sh
+        env:
+        - name: CILIUM_ALL_STATE
+          valueFrom:
+            configMapKeyRef:
+              key: clean-cilium-state
+              name: cilium-config
+              optional: true
+        - name: CILIUM_BPF_STATE
+          valueFrom:
+            configMapKeyRef:
+              key: clean-cilium-bpf-state
+              name: cilium-config
+              optional: true
+        - name: WRITE_CNI_CONF_WHEN_READY
+          valueFrom:
+            configMapKeyRef:
+              key: write-cni-conf-when-ready
+              name: cilium-config
+              optional: true
+        - name: KUBERNETES_SERVICE_HOST
+          value: 192.168.20.20
+        - name: KUBERNETES_SERVICE_PORT
+          value: "6443"
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        name: clean-cilium-state
+        resources: {}
+        securityContext:
+          capabilities:
+            add:
+            - NET_ADMIN
+            - SYS_MODULE
+            - SYS_ADMIN
+            - SYS_RESOURCE
+            drop:
+            - ALL
+          seLinuxOptions:
+            level: s0
+            type: spc_t
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /sys/fs/bpf
+          name: bpf-maps
+        - mountPath: /run/cilium/cgroupv2
+          mountPropagation: HostToContainer
+          name: cilium-cgroup
+        - mountPath: /var/run/cilium
+          name: cilium-run
+      - command:
+        - /install-plugin.sh
+        image: quay.io/cilium/cilium:v1.15.4@sha256:b760a4831f5aab71c711f7537a107b751d0d0ce90dd32d8b358df3c5da385426
+        imagePullPolicy: IfNotPresent
+        name: install-cni-binaries
+        resources:
+          requests:
+            cpu: 100m
+            memory: 10Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+          seLinuxOptions:
+            level: s0
+            type: spc_t
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /host/opt/cni/bin
+          name: cni-path
+      nodeSelector:
+        kubernetes.io/os: linux
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: cilium
+      serviceAccountName: cilium
+      terminationGracePeriodSeconds: 1
+      tolerations:
+      - operator: Exists
+      volumes:
+      - emptyDir: {}
+        name: tmp
+      - hostPath:
+          path: /var/run/cilium
+          type: DirectoryOrCreate
+        name: cilium-run
+      - hostPath:
+          path: /sys/fs/bpf
+          type: DirectoryOrCreate
+        name: bpf-maps
+      - hostPath:
+          path: /proc
+          type: Directory
+        name: hostproc
+      - hostPath:
+          path: /run/cilium/cgroupv2
+          type: DirectoryOrCreate
+        name: cilium-cgroup
+      - hostPath:
+          path: /opt/cni/bin
+          type: DirectoryOrCreate
+        name: cni-path
+      - hostPath:
+          path: /etc/cni/net.d
+          type: DirectoryOrCreate
+        name: etc-cni-netd
+      - hostPath:
+          path: /lib/modules
+          type: ""
+        name: lib-modules
+      - hostPath:
+          path: /run/xtables.lock
+          type: FileOrCreate
+        name: xtables-lock
+      - name: clustermesh-secrets
+        projected:
+          defaultMode: 256
+          sources:
+          - secret:
+              name: cilium-clustermesh
+              optional: true
+          - secret:
+              items:
+              - key: tls.key
+                path: common-etcd-client.key
+              - key: tls.crt
+                path: common-etcd-client.crt
+              - key: ca.crt
+                path: common-etcd-client-ca.crt
+              name: clustermesh-apiserver-remote-cert
+              optional: true
+      - hostPath:
+          path: /proc/sys/net
+          type: Directory
+        name: host-proc-sys-net
+      - hostPath:
+          path: /proc/sys/kernel
+          type: Directory
+        name: host-proc-sys-kernel
+      - name: hubble-tls
+        projected:
+          defaultMode: 256
+          sources:
+          - secret:
+              items:
+              - key: tls.crt
+                path: server.crt
+              - key: tls.key
+                path: server.key
+              - key: ca.crt
+                path: client-ca.crt
+              name: hubble-server-certs
+              optional: true
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 2
+    type: RollingUpdate
+status:
+  currentNumberScheduled: 2
+  desiredNumberScheduled: 2
+  numberAvailable: 2
+  numberMisscheduled: 0
+  numberReady: 2
+  observedGeneration: 2
+  updatedNumberScheduled: 2
+=====RESOURCE:cilium-operator-deploy=====
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    meta.helm.sh/release-name: cilium
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2026-04-28T03:26:06Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cilium-operator
+    app.kubernetes.io/part-of: cilium
+    io.cilium/app: operator
+    name: cilium-operator
+  name: cilium-operator
+  namespace: kube-system
+  resourceVersion: "2695333"
+  uid: 6416e74f-58fa-4f72-b2a4-9b9aa332d6c9
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      io.cilium/app: operator
+      name: cilium-operator
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 50%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        prometheus.io/port: "9963"
+        prometheus.io/scrape: "true"
+      labels:
+        app.kubernetes.io/name: cilium-operator
+        app.kubernetes.io/part-of: cilium
+        io.cilium/app: operator
+        name: cilium-operator
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                io.cilium/app: operator
+            topologyKey: kubernetes.io/hostname
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - --config-dir=/tmp/cilium/config-map
+        - --debug=$(CILIUM_DEBUG)
+        command:
+        - cilium-operator-generic
+        env:
+        - name: K8S_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        - name: CILIUM_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: CILIUM_DEBUG
+          valueFrom:
+            configMapKeyRef:
+              key: debug
+              name: cilium-config
+              optional: true
+        - name: KUBERNETES_SERVICE_HOST
+          value: 192.168.20.20
+        - name: KUBERNETES_SERVICE_PORT
+          value: "6443"
+        image: quay.io/cilium/operator-generic:v1.15.4@sha256:404890a83cca3f28829eb7e54c1564bb6904708cdb7be04ebe69c2b60f164e9a
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: 127.0.0.1
+            path: /healthz
+            port: 9234
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+        name: cilium-operator
+        ports:
+        - containerPort: 9963
+          hostPort: 9963
+          name: prometheus
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            host: 127.0.0.1
+            path: /healthz
+            port: 9234
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 3
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /tmp/cilium/config-map
+          name: cilium-config-path
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      hostNetwork: true
+      nodeSelector:
+        kubernetes.io/os: linux
+      priorityClassName: system-cluster-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: cilium-operator
+      serviceAccountName: cilium-operator
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - operator: Exists
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: cilium-config
+        name: cilium-config-path
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-04-28T03:26:06Z"
+    lastUpdateTime: "2026-04-28T03:26:20Z"
+    message: ReplicaSet "cilium-operator-6555b4457b" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-05-20T06:35:34Z"
+    lastUpdateTime: "2026-05-20T06:35:34Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 1
+  readyReplicas: 2
+  replicas: 2
+  updatedReplicas: 2
+=====RESOURCE:cilium-config-cm=====
+apiVersion: v1
+data:
+  agent-not-ready-taint-key: node.cilium.io/agent-not-ready
+  arping-refresh-period: 30s
+  auto-direct-node-routes: "false"
+  bpf-lb-acceleration: disabled
+  bpf-lb-external-clusterip: "false"
+  bpf-lb-map-max: "65536"
+  bpf-lb-sock: "false"
+  bpf-map-dynamic-size-ratio: "0.0025"
+  bpf-policy-map-max: "16384"
+  bpf-root: /sys/fs/bpf
+  cgroup-root: /run/cilium/cgroupv2
+  cilium-endpoint-gc-interval: 5m0s
+  cluster-id: "0"
+  cluster-name: default
+  cluster-pool-ipv4-cidr: 10.245.0.0/16
+  cluster-pool-ipv4-mask-size: "24"
+  cni-exclusive: "false"
+  cni-log-file: /var/run/cilium/cilium-cni.log
+  custom-cni-conf: "false"
+  debug: "false"
+  debug-verbose: ""
+  dnsproxy-enable-transparent-mode: "true"
+  egress-gateway-reconciliation-trigger-interval: 1s
+  enable-auto-protect-node-port-range: "true"
+  enable-bgp-control-plane: "false"
+  enable-bpf-clock-probe: "false"
+  enable-endpoint-health-checking: "true"
+  enable-health-check-loadbalancer-ip: "false"
+  enable-health-check-nodeport: "true"
+  enable-health-checking: "true"
+  enable-hubble: "true"
+  enable-ipv4: "true"
+  enable-ipv4-big-tcp: "false"
+  enable-ipv4-masquerade: "true"
+  enable-ipv6: "false"
+  enable-ipv6-big-tcp: "false"
+  enable-ipv6-masquerade: "true"
+  enable-k8s-networkpolicy: "true"
+  enable-k8s-terminating-endpoint: "true"
+  enable-l2-neigh-discovery: "true"
+  enable-l7-proxy: "true"
+  enable-local-redirect-policy: "false"
+  enable-masquerade-to-route-source: "false"
+  enable-metrics: "true"
+  enable-policy: default
+  enable-remote-node-identity: "true"
+  enable-sctp: "false"
+  enable-svc-source-range-check: "true"
+  enable-vtep: "false"
+  enable-well-known-identities: "false"
+  enable-xt-socket-fallback: "true"
+  external-envoy-proxy: "false"
+  hubble-disable-tls: "false"
+  hubble-export-file-max-backups: "5"
+  hubble-export-file-max-size-mb: "10"
+  hubble-listen-address: :4244
+  hubble-socket-path: /var/run/cilium/hubble.sock
+  hubble-tls-cert-file: /var/lib/cilium/tls/hubble/server.crt
+  hubble-tls-client-ca-files: /var/lib/cilium/tls/hubble/client-ca.crt
+  hubble-tls-key-file: /var/lib/cilium/tls/hubble/server.key
+  identity-allocation-mode: crd
+  identity-gc-interval: 15m0s
+  identity-heartbeat-timeout: 30m0s
+  install-no-conntrack-iptables-rules: "false"
+  ipam: cluster-pool
+  ipam-cilium-node-update-rate: 15s
+  k8s-client-burst: "20"
+  k8s-client-qps: "10"
+  kube-proxy-replacement: "true"
+  kube-proxy-replacement-healthz-bind-address: ""
+  max-connected-clusters: "255"
+  mesh-auth-enabled: "true"
+  mesh-auth-gc-interval: 5m0s
+  mesh-auth-queue-size: "1024"
+  mesh-auth-rotated-identities-queue-size: "1024"
+  monitor-aggregation: medium
+  monitor-aggregation-flags: all
+  monitor-aggregation-interval: 5s
+  node-port-bind-protection: "true"
+  nodes-gc-interval: 5m0s
+  operator-api-serve-addr: 127.0.0.1:9234
+  operator-prometheus-serve-addr: :9963
+  policy-cidr-match-mode: ""
+  preallocate-bpf-maps: "false"
+  procfs: /host/proc
+  proxy-connect-timeout: "2"
+  proxy-max-connection-duration-seconds: "0"
+  proxy-max-requests-per-connection: "0"
+  proxy-prometheus-port: "9964"
+  remove-cilium-node-taints: "true"
+  routing-mode: tunnel
+  service-no-backend-response: reject
+  set-cilium-is-up-condition: "true"
+  set-cilium-node-taints: "true"
+  sidecar-istio-proxy-image: cilium/istio_proxy
+  skip-cnp-status-startup-clean: "false"
+  synchronize-k8s-nodes: "true"
+  tofqdns-dns-reject-response-code: refused
+  tofqdns-enable-dns-compression: "true"
+  tofqdns-endpoint-max-ip-per-hostname: "50"
+  tofqdns-idle-connection-grace-period: 0s
+  tofqdns-max-deferred-connection-deletes: "10000"
+  tofqdns-proxy-response-max-delay: 100ms
+  unmanaged-pod-watcher-interval: "15"
+  vtep-cidr: ""
+  vtep-endpoint: ""
+  vtep-mac: ""
+  vtep-mask: ""
+  write-cni-conf-when-ready: /host/etc/cni/net.d/05-cilium.conflist
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: cilium
+    meta.helm.sh/release-namespace: kube-system
+  creationTimestamp: "2026-04-28T03:26:06Z"
+  labels:
+    app.kubernetes.io/managed-by: Helm
+  name: cilium-config
+  namespace: kube-system
+  resourceVersion: "248122"
+  uid: c4f08c59-08e3-4491-9dc3-c57299705db7
+=====RESOURCE:cilium-sa=====
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+    name: cilium
+    namespace: kube-system
+    resourceVersion: "579"
+    uid: e8d7e735-01c5-4b06-8aca-9097e2f91fb3
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+    name: cilium-operator
+    namespace: kube-system
+    resourceVersion: "580"
+    uid: 52361c10-48b0-40fc-91f9-2527b38a7690
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:cilium-clusterrole=====
+
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: cilium
+    name: cilium
+
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+
+- apiVersion: rbac.authorization.k8s.io/v1
+  kind: ClusterRole
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cilium
+      meta.helm.sh/release-namespace: kube-system
+    creationTimestamp: "2026-04-28T03:26:06Z"
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/part-of: cilium
+    name: cilium-operator
+=====RESOURCE:cilium-clusterroles-list=====
+clusterrole.rbac.authorization.k8s.io/cilium
+clusterrole.rbac.authorization.k8s.io/cilium-operator
+=====RESOURCE:cilium-clusterrolebindings-list=====
+clusterrolebinding.rbac.authorization.k8s.io/cilium
+clusterrolebinding.rbac.authorization.k8s.io/cilium-operator
+=====RESOURCE:multus-ds=====
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    deprecated.daemonset.template.generation: "2"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"DaemonSet","metadata":{"annotations":{},"labels":{"app":"multus","name":"multus","tier":"node"},"name":"kube-multus-ds","namespace":"kube-system"},"spec":{"selector":{"matchLabels":{"name":"multus"}},"template":{"metadata":{"labels":{"app":"multus","name":"multus","tier":"node"}},"spec":{"containers":[{"command":["/usr/src/multus-cni/bin/multus-daemon"],"env":[{"name":"MULTUS_NODE_NAME","valueFrom":{"fieldRef":{"fieldPath":"spec.nodeName"}}}],"image":"ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick","name":"kube-multus","resources":{"limits":{"cpu":"100m","memory":"50Mi"},"requests":{"cpu":"100m","memory":"50Mi"}},"securityContext":{"privileged":true},"terminationMessagePolicy":"FallbackToLogsOnError","volumeMounts":[{"mountPath":"/host/etc/cni/net.d","name":"cni"},{"mountPath":"/opt/cni/bin","name":"cnibin"},{"mountPath":"/host/run","name":"host-run"},{"mountPath":"/var/lib/cni/multus","name":"host-var-lib-cni-multus"},{"mountPath":"/var/lib/kubelet","mountPropagation":"HostToContainer","name":"host-var-lib-kubelet"},{"mountPath":"/run/k8s.cni.cncf.io","name":"host-run-k8s-cni-cncf-io"},{"mountPath":"/run/netns","mountPropagation":"HostToContainer","name":"host-run-netns"},{"mountPath":"/etc/cni/net.d/multus.d","name":"multus-daemon-config","readOnly":true},{"mountPath":"/hostroot","mountPropagation":"HostToContainer","name":"hostroot"},{"mountPath":"/etc/cni/multus/net.d","name":"multus-conf-dir"}]}],"hostNetwork":true,"hostPID":true,"initContainers":[{"command":["/usr/src/multus-cni/bin/install_multus","-d","/host/opt/cni/bin","-t","thick"],"image":"ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick","name":"install-multus-binary","resources":{"requests":{"cpu":"10m","memory":"15Mi"}},"securityContext":{"privileged":true},"terminationMessagePolicy":"FallbackToLogsOnError","volumeMounts":[{"mountPath":"/host/opt/cni/bin","mountPropagation":"Bidirectional","name":"cnibin"}]}],"serviceAccountName":"multus","terminationGracePeriodSeconds":10,"tolerations":[{"effect":"NoSchedule","operator":"Exists"},{"effect":"NoExecute","operator":"Exists"}],"volumes":[{"hostPath":{"path":"/etc/cni/net.d"},"name":"cni"},{"hostPath":{"path":"/opt/cni/bin"},"name":"cnibin"},{"hostPath":{"path":"/"},"name":"hostroot"},{"configMap":{"items":[{"key":"daemon-config.json","path":"daemon-config.json"}],"name":"multus-daemon-config"},"name":"multus-daemon-config"},{"hostPath":{"path":"/run"},"name":"host-run"},{"hostPath":{"path":"/var/lib/cni/multus"},"name":"host-var-lib-cni-multus"},{"hostPath":{"path":"/var/lib/kubelet"},"name":"host-var-lib-kubelet"},{"hostPath":{"path":"/run/k8s.cni.cncf.io"},"name":"host-run-k8s-cni-cncf-io"},{"hostPath":{"path":"/run/netns/"},"name":"host-run-netns"},{"hostPath":{"path":"/etc/cni/multus/net.d"},"name":"multus-conf-dir"}]}},"updateStrategy":{"type":"RollingUpdate"}}}
+  creationTimestamp: "2026-04-28T05:30:57Z"
+  generation: 2
+  labels:
+    app: multus
+    name: multus
+    tier: node
+  name: kube-multus-ds
+  namespace: kube-system
+  resourceVersion: "2695309"
+  uid: e20ca940-e2a2-4f01-a02d-3bbed402c8c1
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      name: multus
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/restartedAt: "2026-04-29T07:41:32Z"
+      labels:
+        app: multus
+        name: multus
+        tier: node
+    spec:
+      containers:
+      - command:
+        - /usr/src/multus-cni/bin/multus-daemon
+        env:
+        - name: MULTUS_NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick
+        imagePullPolicy: IfNotPresent
+        name: kube-multus
+        resources:
+          limits:
+            cpu: 100m
+            memory: 50Mi
+          requests:
+            cpu: 100m
+            memory: 50Mi
+        securityContext:
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /host/etc/cni/net.d
+          name: cni
+        - mountPath: /opt/cni/bin
+          name: cnibin
+        - mountPath: /host/run
+          name: host-run
+        - mountPath: /var/lib/cni/multus
+          name: host-var-lib-cni-multus
+        - mountPath: /var/lib/kubelet
+          mountPropagation: HostToContainer
+          name: host-var-lib-kubelet
+        - mountPath: /run/k8s.cni.cncf.io
+          name: host-run-k8s-cni-cncf-io
+        - mountPath: /run/netns
+          mountPropagation: HostToContainer
+          name: host-run-netns
+        - mountPath: /etc/cni/net.d/multus.d
+          name: multus-daemon-config
+          readOnly: true
+        - mountPath: /hostroot
+          mountPropagation: HostToContainer
+          name: hostroot
+        - mountPath: /etc/cni/multus/net.d
+          name: multus-conf-dir
+      dnsPolicy: ClusterFirst
+      hostNetwork: true
+      hostPID: true
+      initContainers:
+      - command:
+        - /usr/src/multus-cni/bin/install_multus
+        - -d
+        - /host/opt/cni/bin
+        - -t
+        - thick
+        image: ghcr.io/k8snetworkplumbingwg/multus-cni:snapshot-thick
+        imagePullPolicy: IfNotPresent
+        name: install-multus-binary
+        resources:
+          requests:
+            cpu: 10m
+            memory: 15Mi
+        securityContext:
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: FallbackToLogsOnError
+        volumeMounts:
+        - mountPath: /host/opt/cni/bin
+          mountPropagation: Bidirectional
+          name: cnibin
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: multus
+      serviceAccountName: multus
+      terminationGracePeriodSeconds: 10
+      tolerations:
+      - effect: NoSchedule
+        operator: Exists
+      - effect: NoExecute
+        operator: Exists
+      volumes:
+      - hostPath:
+          path: /etc/cni/net.d
+          type: ""
+        name: cni
+      - hostPath:
+          path: /opt/cni/bin
+          type: ""
+        name: cnibin
+      - hostPath:
+          path: /
+          type: ""
+        name: hostroot
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: daemon-config.json
+            path: daemon-config.json
+          name: multus-daemon-config
+        name: multus-daemon-config
+      - hostPath:
+          path: /run
+          type: ""
+        name: host-run
+      - hostPath:
+          path: /var/lib/cni/multus
+          type: ""
+        name: host-var-lib-cni-multus
+      - hostPath:
+          path: /var/lib/kubelet
+          type: ""
+        name: host-var-lib-kubelet
+      - hostPath:
+          path: /run/k8s.cni.cncf.io
+          type: ""
+        name: host-run-k8s-cni-cncf-io
+      - hostPath:
+          path: /run/netns/
+          type: ""
+        name: host-run-netns
+      - hostPath:
+          path: /etc/cni/multus/net.d
+          type: ""
+        name: multus-conf-dir
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+status:
+  currentNumberScheduled: 2
+  desiredNumberScheduled: 2
+  numberAvailable: 2
+  numberMisscheduled: 0
+  numberReady: 2
+  observedGeneration: 2
+  updatedNumberScheduled: 2
+=====RESOURCE:multus-sa=====
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"ServiceAccount","metadata":{"annotations":{},"name":"multus","namespace":"kube-system"}}
+  creationTimestamp: "2026-04-28T05:30:57Z"
+  name: multus
+  namespace: kube-system
+  resourceVersion: "18849"
+  uid: fb0c83b9-eab2-49c3-8a9c-97927c48e086
+=====RESOURCE:multus-clusterroles-list=====
+clusterrole.rbac.authorization.k8s.io/multus
+=====RESOURCE:multus-clusterrolebindings-list=====
+clusterrolebinding.rbac.authorization.k8s.io/multus
+=====RESOURCE:nad-all=====
+apiVersion: v1
+items:
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    creationTimestamp: "2026-06-29T09:47:22Z"
+    generation: 1
+    labels:
+      upf.ahihi.ahuhu/generated-by: upf-migrate
+      upf.ahihi.ahuhu/nad-iface: n3
+    name: n3-7c1e52dfa1e3
+    namespace: default
+    resourceVersion: "5390568"
+    uid: 58d7e6bd-61c7-4e35-86fb-108977fe32d9
+  spec:
+    config: |-
+      {
+        "cniVersion": "0.3.1",
+        "hwaddr": "7c:1e:52:df:a1:e3",
+        "ipam": {
+          "addresses": [
+            {
+              "address": "10.60.41.4/24"
+            }
+          ],
+          "routes": [
+            {
+              "dst": "192.168.0.197/32",
+              "gw": "10.60.41.1"
+            }
+          ],
+          "type": "static"
+        },
+        "type": "host-device"
+      }
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"n3-conf","namespace":"default"},"spec":{"config":"{\n  \"cniVersion\": \"0.3.0\",\n  \"type\": \"ipvlan\",\n  \"master\": \"ens6\",\n  \"mode\": \"l2\",\n  \"ipam\": {\n    \"type\": \"host-local\",\n    \"subnet\": \"192.168.40.0/24\"\n  }\n}"}}
+    creationTimestamp: "2026-04-28T12:14:15Z"
+    generation: 2
+    name: n3-conf
+    namespace: default
+    resourceVersion: "2697220"
+    uid: 453cee7d-637e-448c-b2ba-c4a6f634a8d4
+  spec:
+    config: |-
+      {
+        "cniVersion": "0.3.0",
+        "type": "ipvlan",
+        "master": "ens6",
+        "mode": "l2",
+        "ipam": {
+          "type": "host-local",
+          "subnet": "192.168.41.0/24"
+        }
+      }
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    creationTimestamp: "2026-06-29T09:47:22Z"
+    generation: 1
+    labels:
+      upf.ahihi.ahuhu/generated-by: upf-migrate
+      upf.ahihi.ahuhu/nad-iface: n4
+    name: n4-7c1e52dfa303
+    namespace: default
+    resourceVersion: "5390569"
+    uid: 371bfd49-fe9c-4952-8981-a56d76f89e05
+  spec:
+    config: |-
+      {
+        "cniVersion": "0.3.1",
+        "hwaddr": "7c:1e:52:df:a3:03",
+        "ipam": {
+          "addresses": [
+            {
+              "address": "10.60.51.4/24"
+            }
+          ],
+          "routes": [
+            {
+              "dst": "192.168.50.0/24",
+              "gw": "10.60.51.1"
+            }
+          ],
+          "type": "static"
+        },
+        "type": "host-device"
+      }
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"n4-conf","namespace":"default"},"spec":{"config":"{\n  \"cniVersion\": \"0.3.0\",\n  \"type\": \"ipvlan\",\n  \"master\": \"ens7\",\n  \"mode\": \"l2\",\n  \"ipam\": {\n    \"type\": \"host-local\",\n    \"subnet\": \"192.168.50.0/24\"\n  }\n}"}}
+    creationTimestamp: "2026-04-28T12:14:21Z"
+    generation: 5
+    name: n4-conf
+    namespace: default
+    resourceVersion: "5311186"
+    uid: 71e4464f-c1e4-4969-b7f3-48edca05ab60
+  spec:
+    config: |-
+      {
+        "cniVersion": "0.3.0",
+        "type": "ipvlan",
+        "master": "ens7",
+        "mode": "l2",
+        "ipam": {
+          "type": "host-local",
+          "subnet": "192.168.51.0/24",
+          "routes": [
+            {
+              "dst": "192.168.10.0/24",
+              "gw": "192.168.51.1"
+            },
+            {
+              "dst": "192.168.50.0/24",
+              "gw": "192.168.51.1"
+            }
+          ]
+        }
+      }
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    creationTimestamp: "2026-06-29T09:47:22Z"
+    generation: 1
+    labels:
+      upf.ahihi.ahuhu/generated-by: upf-migrate
+      upf.ahihi.ahuhu/nad-iface: n6
+    name: n6-7c1e52dfa669
+    namespace: default
+    resourceVersion: "5390567"
+    uid: 79002178-c8e9-4a2a-a233-481ee61b4d1f
+  spec:
+    config: |-
+      {
+        "cniVersion": "0.3.1",
+        "hwaddr": "7c:1e:52:df:a6:69",
+        "ipam": {
+          "addresses": [
+            {
+              "address": "10.60.61.4/24"
+            }
+          ],
+          "routes": [
+            {
+              "dst": "192.168.60.0/24",
+              "gw": "10.60.61.1"
+            }
+          ],
+          "type": "static"
+        },
+        "type": "host-device"
+      }
+- apiVersion: k8s.cni.cncf.io/v1
+  kind: NetworkAttachmentDefinition
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"k8s.cni.cncf.io/v1","kind":"NetworkAttachmentDefinition","metadata":{"annotations":{},"name":"n6-conf","namespace":"default"},"spec":{"config":"{\n  \"cniVersion\": \"0.3.0\",\n  \"type\": \"ipvlan\",\n  \"master\": \"ens8\",\n  \"mode\": \"l2\",\n  \"ipam\": {\n    \"type\": \"host-local\",\n    \"subnet\": \"192.168.60.0/24\"\n  }\n}"}}
+    creationTimestamp: "2026-04-28T12:14:25Z"
+    generation: 5
+    name: n6-conf
+    namespace: default
+    resourceVersion: "2708670"
+    uid: c0f39f96-b321-47e6-bff2-acfe53c4a59e
+  spec:
+    config: |-
+      {
+        "cniVersion": "0.3.0",
+        "type": "ipvlan",
+        "master": "ens8",
+        "mode": "l2",
+        "ipam": {
+          "type": "host-local",
+          "subnet": "192.168.61.0/24",
+          "routes": [
+            {
+              "dst": "192.168.60.0/24",
+              "gw": "192.168.61.1"
+            }
+          ]
+        }
+      }
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:migrate-ns=====
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate","control-plane":"controller-manager"},"name":"migrate-system"}}
+  creationTimestamp: "2026-04-28T03:36:42Z"
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: migrate
+    control-plane: controller-manager
+    kubernetes.io/metadata.name: migrate-system
+  name: migrate-system
+  resourceVersion: "2060"
+  uid: 1856cd8f-e3fa-4f37-bba4-057ad04a68e2
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active
+=====RESOURCE:migrate-crd-checkpoints=====
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.17.0
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apiextensions.k8s.io/v1","kind":"CustomResourceDefinition","metadata":{"annotations":{"controller-gen.kubebuilder.io/version":"v0.17.0"},"name":"checkpoints.migrate.ahihi.ahuhu"},"spec":{"group":"migrate.ahihi.ahuhu","names":{"kind":"Checkpoint","listKind":"CheckpointList","plural":"checkpoints","singular":"checkpoint"},"scope":"Namespaced","versions":[{"additionalPrinterColumns":[{"description":"Last Checkpointed Time","jsonPath":".status.lastUpdated","name":"Last Checkpointed Time","type":"string"},{"description":"Information Repository","jsonPath":".spec.imageRepository.secret.name","name":"Information Repository","type":"string"}],"name":"v1","schema":{"openAPIV3Schema":{"description":"Checkpoint is the Schema for the checkpoints API.","properties":{"apiVersion":{"description":"APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources","type":"string"},"kind":{"description":"Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds","type":"string"},"metadata":{"type":"object"},"spec":{"description":"CheckpointSpec defines the desired state of Checkpoint.","properties":{"imageRepository":{"properties":{"secret":{"properties":{"name":{"type":"string"}},"type":"object"}},"type":"object"},"target":{"description":"INSERT ADDITIONAL SPEC FIELDS - desired state of cluster\nImportant: Run \"make\" to regenerate code after modifying this file","items":{"properties":{"pod":{"properties":{"name":{"type":"string"}},"type":"object"}},"type":"object"},"type":"array"}},"type":"object"},"status":{"description":"CheckpointStatus defines the observed state of Checkpoint.","properties":{"lastUpdated":{"description":"LastUpdated stores the last reconciliation timestamp","type":"string"}},"type":"object"}},"type":"object"}},"served":true,"storage":true,"subresources":{"status":{}}}]}}
+  creationTimestamp: "2026-04-28T03:36:42Z"
+  generation: 1
+  name: checkpoints.migrate.ahihi.ahuhu
+  resourceVersion: "2066"
+  uid: ae6ed65b-00bd-484b-b797-9308e793d57d
+spec:
+  conversion:
+    strategy: None
+  group: migrate.ahihi.ahuhu
+  names:
+    kind: Checkpoint
+    listKind: CheckpointList
+    plural: checkpoints
+    singular: checkpoint
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - description: Last Checkpointed Time
+      jsonPath: .status.lastUpdated
+      name: Last Checkpointed Time
+      type: string
+    - description: Information Repository
+      jsonPath: .spec.imageRepository.secret.name
+      name: Information Repository
+      type: string
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: Checkpoint is the Schema for the checkpoints API.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: CheckpointSpec defines the desired state of Checkpoint.
+            properties:
+              imageRepository:
+                properties:
+                  secret:
+                    properties:
+                      name:
+                        type: string
+                    type: object
+                type: object
+              target:
+                description: |-
+                  INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
+                  Important: Run "make" to regenerate code after modifying this file
+                items:
+                  properties:
+                    pod:
+                      properties:
+                        name:
+                          type: string
+                      type: object
+                  type: object
+                type: array
+            type: object
+          status:
+            description: CheckpointStatus defines the observed state of Checkpoint.
+            properties:
+              lastUpdated:
+                description: LastUpdated stores the last reconciliation timestamp
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+status:
+  acceptedNames:
+    kind: Checkpoint
+    listKind: CheckpointList
+    plural: checkpoints
+    singular: checkpoint
+  conditions:
+  - lastTransitionTime: "2026-04-28T03:36:42Z"
+    message: no conflicts found
+    reason: NoConflicts
+    status: "True"
+    type: NamesAccepted
+  - lastTransitionTime: "2026-04-28T03:36:42Z"
+    message: the initial names have been accepted
+    reason: InitialNamesAccepted
+    status: "True"
+    type: Established
+  storedVersions:
+  - v1
+=====RESOURCE:migrate-crd-restores=====
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.17.0
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apiextensions.k8s.io/v1","kind":"CustomResourceDefinition","metadata":{"annotations":{"controller-gen.kubebuilder.io/version":"v0.17.0"},"name":"restores.migrate.ahihi.ahuhu"},"spec":{"group":"migrate.ahihi.ahuhu","names":{"kind":"Restore","listKind":"RestoreList","plural":"restores","singular":"restore"},"scope":"Namespaced","versions":[{"additionalPrinterColumns":[{"description":"Location Node","jsonPath":".spec.destination.node.name","name":"Location Node","type":"string"}],"name":"v1","schema":{"openAPIV3Schema":{"description":"Restore is the Schema for the restores API.","properties":{"apiVersion":{"description":"APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources","type":"string"},"kind":{"description":"Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds","type":"string"},"metadata":{"type":"object"},"spec":{"description":"RestoreSpec defines the desired state of Restore.","properties":{"destination":{"properties":{"node":{"properties":{"name":{"type":"string"}},"type":"object"}},"type":"object"},"target":{"description":"Foo is an example field of Restore. Edit restore_types.go to remove/update","items":{"properties":{"checkpoint":{"properties":{"name":{"type":"string"}},"type":"object"}},"type":"object"},"type":"array"}},"type":"object"},"status":{"description":"RestoreStatus defines the observed state of Restore.","type":"object"}},"type":"object"}},"served":true,"storage":true,"subresources":{"status":{}}}]}}
+  creationTimestamp: "2026-04-28T03:36:43Z"
+  generation: 1
+  name: restores.migrate.ahihi.ahuhu
+  resourceVersion: "2071"
+  uid: 066b76c9-43f9-401d-a15e-9849faacbc09
+spec:
+  conversion:
+    strategy: None
+  group: migrate.ahihi.ahuhu
+  names:
+    kind: Restore
+    listKind: RestoreList
+    plural: restores
+    singular: restore
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - description: Location Node
+      jsonPath: .spec.destination.node.name
+      name: Location Node
+      type: string
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: Restore is the Schema for the restores API.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: RestoreSpec defines the desired state of Restore.
+            properties:
+              destination:
+                properties:
+                  node:
+                    properties:
+                      name:
+                        type: string
+                    type: object
+                type: object
+              target:
+                description: Foo is an example field of Restore. Edit restore_types.go
+                  to remove/update
+                items:
+                  properties:
+                    checkpoint:
+                      properties:
+                        name:
+                          type: string
+                      type: object
+                  type: object
+                type: array
+            type: object
+          status:
+            description: RestoreStatus defines the observed state of Restore.
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
+status:
+  acceptedNames:
+    kind: Restore
+    listKind: RestoreList
+    plural: restores
+    singular: restore
+  conditions:
+  - lastTransitionTime: "2026-04-28T03:36:43Z"
+    message: no conflicts found
+    reason: NoConflicts
+    status: "True"
+    type: NamesAccepted
+  - lastTransitionTime: "2026-04-28T03:36:43Z"
+    message: the initial names have been accepted
+    reason: InitialNamesAccepted
+    status: "True"
+    type: Established
+  storedVersions:
+  - v1
+=====RESOURCE:migrate-deploy=====
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate","control-plane":"controller-manager"},"name":"migrate-controller-manager","namespace":"migrate-system"},"spec":{"replicas":1,"selector":{"matchLabels":{"app.kubernetes.io/name":"migrate","control-plane":"controller-manager"}},"template":{"metadata":{"annotations":{"kubectl.kubernetes.io/default-container":"manager"},"labels":{"app.kubernetes.io/name":"migrate","control-plane":"controller-manager"}},"spec":{"containers":[{"args":["--metrics-bind-address=:8443","--leader-elect","--health-probe-bind-address=:8081"],"command":["/manager"],"image":"kiemtcb/controller-migrate:checkpoint-restore-v1","livenessProbe":{"httpGet":{"path":"/healthz","port":8081},"initialDelaySeconds":15,"periodSeconds":20},"name":"manager","ports":[],"readinessProbe":{"httpGet":{"path":"/readyz","port":8081},"initialDelaySeconds":5,"periodSeconds":10},"resources":{"limits":{"cpu":"500m","memory":"128Mi"},"requests":{"cpu":"10m","memory":"64Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}},"volumeMounts":[]}],"securityContext":{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}},"serviceAccountName":"migrate-controller-manager","terminationGracePeriodSeconds":10,"volumes":[]}}}}
+  creationTimestamp: "2026-04-28T03:36:52Z"
+  generation: 3
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: migrate
+    control-plane: controller-manager
+  name: migrate-controller-manager
+  namespace: migrate-system
+  resourceVersion: "5338103"
+  uid: a1542464-b1b0-4453-a3f8-142dd2d1aa5c
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: migrate
+      control-plane: controller-manager
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: manager
+      labels:
+        app.kubernetes.io/name: migrate
+        control-plane: controller-manager
+    spec:
+      containers:
+      - args:
+        - --metrics-bind-address=:8443
+        - --leader-elect
+        - --health-probe-bind-address=:8081
+        command:
+        - /manager
+        image: kiemtcb/controller-migrate:checkpoint-restore-v1
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: manager
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: 8081
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: migrate-controller-manager
+      serviceAccountName: migrate-controller-manager
+      terminationGracePeriodSeconds: 10
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-04-28T03:36:52Z"
+    lastUpdateTime: "2026-04-28T03:37:09Z"
+    message: ReplicaSet "migrate-controller-manager-7498b5896f" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-06-29T03:47:44Z"
+    lastUpdateTime: "2026-06-29T03:47:44Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 3
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1
+=====RESOURCE:migrate-svc=====
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate","control-plane":"controller-manager"},"name":"migrate-controller-manager-metrics-service","namespace":"migrate-system"},"spec":{"ports":[{"name":"https","port":8443,"protocol":"TCP","targetPort":8443}],"selector":{"app.kubernetes.io/name":"migrate","control-plane":"controller-manager"}}}
+  creationTimestamp: "2026-04-28T03:36:51Z"
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: migrate
+    control-plane: controller-manager
+  name: migrate-controller-manager-metrics-service
+  namespace: migrate-system
+  resourceVersion: "2103"
+  uid: de2925c5-72ae-4966-9bf2-c96053691190
+spec:
+  clusterIP: 10.106.14.234
+  clusterIPs:
+  - 10.106.14.234
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+    targetPort: 8443
+  selector:
+    app.kubernetes.io/name: migrate
+    control-plane: controller-manager
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
+=====RESOURCE:migrate-sa=====
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    creationTimestamp: "2026-04-28T03:36:42Z"
+    name: default
+    namespace: migrate-system
+    resourceVersion: "2061"
+    uid: 2b1567c5-e3f0-4cbd-aa0a-ed05fe3c84d9
+- apiVersion: v1
+  kind: ServiceAccount
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"ServiceAccount","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"migrate"},"name":"migrate-controller-manager","namespace":"migrate-system"}}
+    creationTimestamp: "2026-04-28T03:36:44Z"
+    labels:
+      app.kubernetes.io/managed-by: kustomize
+      app.kubernetes.io/name: migrate
+    name: migrate-controller-manager
+    namespace: migrate-system
+    resourceVersion: "2074"
+    uid: c086259a-5b4e-412e-b2dd-4af4905cde79
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:migrate-clusterroles-list=====
+clusterrole.rbac.authorization.k8s.io/migrate-checkpoint-admin-role
+clusterrole.rbac.authorization.k8s.io/migrate-checkpoint-editor-role
+clusterrole.rbac.authorization.k8s.io/migrate-checkpoint-viewer-role
+clusterrole.rbac.authorization.k8s.io/migrate-manager-role
+clusterrole.rbac.authorization.k8s.io/migrate-metrics-auth-role
+clusterrole.rbac.authorization.k8s.io/migrate-metrics-reader
+clusterrole.rbac.authorization.k8s.io/migrate-restore-admin-role
+clusterrole.rbac.authorization.k8s.io/migrate-restore-editor-role
+clusterrole.rbac.authorization.k8s.io/migrate-restore-viewer-role
+=====RESOURCE:migrate-clusterrolebindings-list=====
+clusterrolebinding.rbac.authorization.k8s.io/migrate-manager-rolebinding
+clusterrolebinding.rbac.authorization.k8s.io/migrate-metrics-auth-rolebinding
+=====RESOURCE:migrate-cr-checkpoints=====
+apiVersion: v1
+items:
+- apiVersion: migrate.ahihi.ahuhu/v1
+  kind: Checkpoint
+  metadata:
+    creationTimestamp: "2026-04-29T09:19:28Z"
+    finalizers:
+    - checkpoint.ahihi.ahuhu/finalizer
+    generation: 1
+    name: checkpoint-upf-test-pod
+    namespace: default
+    resourceVersion: "5336271"
+    uid: 28ee50f7-054a-4c6f-a4ea-827adeabddcb
+  spec:
+    imageRepository:
+      secret:
+        name: secret-basic-auth
+    target:
+    - pod:
+        name: upf-test-pod
+  status:
+    lastUpdated: "2026-06-12T12:31:33Z"
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:migrate-cr-restores=====
+apiVersion: v1
+items: []
+kind: List
+metadata:
+  resourceVersion: ""
+=====RESOURCE:agent-ns=====
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"labels":{"app.kubernetes.io/managed-by":"kustomize","app.kubernetes.io/name":"agent","control-plane":"controller-manager"},"name":"agent-system"}}
+  creationTimestamp: "2026-04-28T03:36:57Z"
+  labels:
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: agent
+    control-plane: controller-manager
+    kubernetes.io/metadata.name: agent-system
+  name: agent-system
+  resourceVersion: "2138"
+  uid: 264207cf-4bc4-4ea2-a139-9728c81028ce
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active
+=====RESOURCE:agent-deploy=====
