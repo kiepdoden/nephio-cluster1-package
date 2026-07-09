@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: session-manager-configmap
+  namespace: default
+data:
+  config.yaml: |
+    controllerK8s:
+      ip: ${session-manager-ip}
+      port: ${session-manager-port}

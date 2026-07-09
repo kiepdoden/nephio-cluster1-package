@@ -1,39 +1,32 @@
 # cluster1-default kpt Package
 
-Two application-level ConfigMaps found in namespace `default` on
-`cluster1-control-plane`, exported on 2026-07-08. These were **not** covered
-by the original 5 packages (which only captured NetworkAttachmentDefinitions
-from `default`) — added after a live-vs-package comparison found them
-missing.
+One application-level ConfigMap found in namespace `default` on
+`cluster1-control-plane`, exported on 2026-07-08. Not covered by the
+original 5 packages (which only captured NetworkAttachmentDefinitions from
+`default`) — added after a live-vs-package comparison found it missing.
 
 ## Package Contents
 
 | File | Description |
 |------|-------------|
 | Kptfile | kpt package definition and function pipeline |
-| setters.yaml | Configurable parameters (currently just `namespace`) |
+| setters.yaml | Configurable parameters: `namespace`, `session-manager-ip`, `session-manager-port` |
 | package-context.yaml | kpt package context |
-| upf-configmaps-configmap-config-upf-configmap.yaml | `config-upf-configmap` (see below) |
-| upf-configmaps-configmap-session-manager-configmap.yaml | `session-manager-configmap` (see below) |
-
-### `config-upf-configmap`
-UPF runtime config (PFCP + GTP-U): PFCP node address `192.168.51.115` (N4
-interface), GTP-U forwarder `wmnsk/go-gtp`, N3 interface `192.168.41.76`,
-DNN `internet` with UE pool `10.50.0.0/16`. IPs are specific to this
-cluster's N3/N4 subnets (`pkg-cluster1-multus`) — must be updated for a
-different cluster's addressing.
+| session-manager-configmap.yaml | `session-manager-configmap` (see below) |
 
 ### `session-manager-configmap`
-Points a session-manager component at a controller endpoint
-`192.168.10.10:7000` — this is the `5g-control-plane` host's internal IP
-(a *different* cluster than `cluster1-control-plane`), i.e. this
-session-manager was configured to call back to a shared/central controller
-outside this cluster. Confirm whether that controller endpoint is reachable
-from wherever this package gets redeployed, or update the IP.
+Points a session-manager component at a controller endpoint. IP/port are
+**setter-driven** (`session-manager-ip`, `session-manager-port` in
+`setters.yaml`, defaulting to `192.168.10.10:7000` — the `5g-control-plane`
+host's internal IP, a *different* cluster than `cluster1-control-plane`) —
+edit `setters.yaml` and run `kpt fn render` to point this at a different
+controller endpoint instead of hand-editing the ConfigMap.
 
 ## Notes
 
-- No RBAC/CRD associated with this package — plain ConfigMaps only.
+- No RBAC/CRD associated with this package — a single ConfigMap only.
+- `config-upf-configmap` was intentionally **removed** — no longer managed
+  by Nephio/kpt for this deployment (see History below).
 
 ## Deploying elsewhere
 
@@ -54,3 +47,9 @@ kubectl get cm -n default
   to the specific `Checkpoint` CR instance that was also removed from
   `pkg-cluster1-migrate-system`) — this package now only contains reusable
   UPF/session-manager config, not instance-specific checkpoint metadata.
+- **2026-07-09**: removed `config-upf-configmap` entirely — taken out of
+  Nephio/kpt management, to be created/maintained manually instead.
+  Reworked `session-manager-configmap` so its `ip`/`port` values come from
+  `setters.yaml` (`session-manager-ip`, `session-manager-port`) via
+  `${...}` placeholders substituted by the `apply-setters` function on
+  `kpt fn render`, instead of being hardcoded in the ConfigMap.

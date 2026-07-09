@@ -1,7 +1,0 @@
-apiVersion: v1
-data:
-  config.yaml: "controllerK8s:\n  ip: 192.168.10.10\n  port: 7000\n"
-kind: ConfigMap
-metadata:
-  name: session-manager-configmap
-  namespace: default

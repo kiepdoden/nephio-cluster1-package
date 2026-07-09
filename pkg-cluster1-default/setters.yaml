@@ -6,3 +6,5 @@ metadata:
     config.kubernetes.io/local-config: "true"
 data:
   namespace: default
+  session-manager-ip: "192.168.10.10"
+  session-manager-port: "7000"
