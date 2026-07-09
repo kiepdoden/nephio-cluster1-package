@@ -4,7 +4,7 @@ metadata:
   name: session-manager-configmap
   namespace: default
 data:
-  config.yaml: |
+  config.yaml: | # kpt-set: ${session-manager-config}
     controllerK8s:
-      ip: ${session-manager-ip}
-      port: ${session-manager-port}
+      ip: 192.168.10.10
+      port: 7000
