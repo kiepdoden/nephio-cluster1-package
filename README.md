@@ -5,6 +5,21 @@ captured on **2026-07-08** for the purpose of later redeploying its workloads
 elsewhere via `kpt`. This is a **read-only export** — nothing on the source
 cluster was modified (only `kubectl get` was used, no `apply`/`edit`/`delete`).
 
+## Prerequisites
+
+The target cluster this package set is redeployed onto is expected to be a
+Nephio workload cluster (`core` / `edge*`) **provisioned from the Nephio
+management cluster** (Cluster API + Porch PackageVariants + per-cluster
+ArgoCD bootstrap), with **Cilium and Multus already installed** as platform
+components (see the "Cilium and the Multus DaemonSet/RBAC were removed" note
+below). Cluster provisioning is documented here:
+
+- [nephio-test-infra-aws — bootstrap_5g_guide.md](https://github.com/vitu-mafeni/nephio-test-infra-aws/blob/company-version/bootstrap_5g_guide.md)
+
+Register this repository as an External Blueprints repo in Nephio (Porch
+discovers each package via git tags `<package-dir>/vX.Y.Z`), then deploy the
+packages below.
+
 ## Source cluster
 
 | | |
@@ -56,6 +71,32 @@ Each package's own README documents its exact contents, caveats, and a
 `kpt fn render` / `kpt live apply` deploy snippet — read those before
 redeploying, several packages call out cluster-specific values (NIC names,
 node IPs, a Secret reference) that need review on the target cluster first.
+
+## Setters per package
+
+Every package exposes an `apply-setters` mutator over `setters.yaml`. These
+packages are mostly namespace-only; the one value that is genuinely
+environment-specific is the gRPC controller endpoint in
+`pkg-cluster1-default`.
+
+Legend: **must review per environment** = tied to the target cluster and will
+misbehave if left at the default. *usually keep default* = namespace/label
+that only changes on a deliberate re-design.
+
+| Package | Setter | Default | What to fill |
+|---|---|---|---|
+| `pkg-cluster1-agent-system` | `namespace` | `agent-system` | Namespace of the checkpoint/restore agent DaemonSet. *usually keep default* |
+| `pkg-cluster1-migrate-system` | `namespace` | `migrate-system` | Namespace of the migrate CRDs + controller. *usually keep default* |
+| `pkg-cluster1-karmada` | `namespace` | `karmada-cluster` | Fleet-membership marker namespace. *usually keep default* |
+| `pkg-cluster1-multus` | `namespace` | `kube-system` | Namespace the NAD templates render into. *usually keep default* |
+| `pkg-cluster1-default` | `namespace` | `default` | Namespace of the UPF/session-manager ConfigMaps. *usually keep default* |
+| `pkg-cluster1-default` | `session-manager-config.controllerK8s.ip` | `192.168.10.10` | **must review per environment.** IP the UPF session-manager uses to reach the `upf-migrate-controller-manager` gRPC server. Set to a node/LB IP of the cluster running that manager, reachable from this cluster. |
+| `pkg-cluster1-default` | `session-manager-config.controllerK8s.port` | `7000` | gRPC port of the manager. *usually keep default* |
+
+> The `session-manager-config` setter must stay consistent with the
+> `grpc-host` setter of the `upf-migrate-manager` package in the
+> `nephio-cluster-core` catalog — both point at the same manager gRPC
+> endpoint (`ip:7000`).
 
 ### Cilium and the Multus DaemonSet/RBAC were removed (2026-07-08)
 
